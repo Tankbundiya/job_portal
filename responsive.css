@@ -1,0 +1,48 @@
+/* Responsive Media Queries */
+@media (max-width: 768px) {
+  nav a {
+    display: block;
+    margin: 10px 0;
+  }
+
+  .logo {
+    font-size: 24px;
+    flex-direction: column;
+  }
+
+  .image-banner h2 {
+    font-size: 26px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 90%;
+  }
+
+  .logo img {
+    height: 8vh;
+  }
+
+  .form-container,
+  .login-container,
+  .register-container {
+    padding: 15px;
+  }
+}
+/*view job*/
+
+@media (max-width: 768px) {
+  .search-box input[type="text"] {
+    width: 90%;
+  }
+
+  .job-box {
+    padding: 15px;
+  }
+
+  .view-job-heading {
+    font-size: 1.5em;
+  }
+}

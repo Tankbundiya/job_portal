@@ -1,0 +1,330 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5faff;
+  color: #333;
+}
+
+/* Header */
+header {
+  background-color: #007BFF;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.logo span {
+  margin-left: 0;
+}
+
+.logo img {
+  height: 10vh;
+  width: auto;
+}
+
+/* Navigation */
+nav {
+  background-color: #0056b3;
+  padding: 10px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* IMAGE BACKGROUND */
+.image-banner {
+  background-image: url('image//background2.png'); 
+  background-size: cover;
+  background-position: center;
+  height: 50vh;
+  min-height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  max-width: 100%;
+}
+
+.image-banner h2 {
+  color: rgb(240, 232, 232);
+  font-size: 36px;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 5px;
+}
+
+/* Home Page Boxes */
+.homepage-boxes {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 40px 20px;
+  gap: 20px;
+}
+
+.homepage-boxes .box {
+  background: white;
+  border: 2px solid #007BFF;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  max-width: 300px;
+  flex: 1 1 280px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+  transition: transform 0.3s;
+}
+
+.homepage-boxes .box:hover {
+  transform: translateY(-5px);
+}
+
+.homepage-boxes h2 {
+  margin-bottom: 15px;
+  color: #0056b3;
+}
+
+.homepage-boxes p {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.homepage-boxes .btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007BFF;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.homepage-boxes .btn:hover {
+  background-color: #0056b3;
+}
+
+/* Main Page Content */
+.main {
+  padding: 20px;
+  text-align: center;
+}
+
+/* Login & Register Form */
+.login-container,
+.register-container {
+  max-width: 550px;
+  width: 90%;
+  margin: 90px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.login-container h2,
+.register-container h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.login-container input,
+.register-container input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background-color: #007BFF;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.register-link {
+  margin: 20px;
+  margin-left: 20px;
+}
+
+select {
+  width: 100%;
+  padding: 5px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* For the textarea field */
+.register-container textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  resize: vertical;
+}
+
+/* For file input like logo upload */
+.register-container input[type="file"] {
+  margin-bottom: 15px;
+  padding: 6px 0;
+  background-color: #f9f9f9;
+  border: none;
+}
+ 
+
+/* Contact us */
+.form-container {
+  max-width: 500px;
+  width: 90%;
+  margin: 50px auto;
+  padding: 30px;
+  border: 1px solid #ddd;
+  background: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.form-container label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.form-container input,
+.form-container textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.form-container button {
+  width: 100%;
+  padding: 12px;
+  background-color: #007bff;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.form-container button:hover {
+  background-color: #0056b3;
+}
+
+/* About Us */
+.form-container p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #444;
+  margin-bottom: 15px;
+}
+/*view job*/
+.view-job-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.view-job-heading {
+  font-size: 2em;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #0077cc;
+}
+
+.search-box {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.search-box input[type="text"] {
+  width: 60%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.job-box {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background-color: #fafafa;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+}
+
+.job-box h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.job-box p {
+  margin: 6px 0;
+  font-size: 0.95rem;
+}
+
+.no-jobs {
+  text-align: center;
+  color: red;
+  font-weight: bold;
+}
+
+/* Footer */
+footer {
+  background-color: #003366;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+
+/*extra*/
+
+

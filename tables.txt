@@ -1,0 +1,45 @@
+CREATE TABLE companies (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  company_name VARCHAR(100),
+  hr_name VARCHAR(100),
+  email VARCHAR(100),
+  address TEXT,
+  logo VARCHAR(255),
+  password VARCHAR(255)
+);
+
+
+CREATE TABLE job_seekers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    mobile VARCHAR(15) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    gender VARCHAR(10),
+    birthdate DATE,
+    age INT,
+    profile_photo VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE admin (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+
+
+CREATE TABLE jobs (
+    job_id INT AUTO_INCREMENT PRIMARY KEY,
+    company_id INT NOT NULL,
+    job_title VARCHAR(255) NOT NULL,
+    location VARCHAR(255) NOT NULL,
+    job_type VARCHAR(100) NOT NULL,
+    requirement TEXT NOT NULL,
+    experience VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (company_id) REFERENCES companies(company_id) ON DELETE CASCADE
+);
+
+

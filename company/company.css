@@ -1,0 +1,199 @@
+.dashboard-container {
+  display: flex;
+  min-height: 80vh;
+  flex-wrap: wrap;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background-color: #0077cc;
+  color: white;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.sidebar h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.sidebar a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.sidebar a:hover {
+  text-decoration: underline;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  padding: 30px;
+  background-color: white;
+  box-sizing: border-box;
+}
+
+/* Profile box */
+.profile-section {
+  max-width: 600px;
+  margin: auto;
+  background-color: #fafafa;
+  padding: 25px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.profile-section h3 {
+  margin-bottom: 15px;
+}
+
+.profile-section img {
+  display: block;
+  margin: 0 auto 20px;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #0077cc;
+}
+
+.profile-section p {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.edit-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #0077cc;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.edit-button:hover {
+  background-color: #005fa3;
+}
+
+/*....*/
+
+/* postjob*/
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 90vh;
+}
+
+.sidebar {
+    width: 220px;
+    background-color: #0077cc;
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.sidebar h3,
+.sidebar a {
+    color: white;
+    margin-bottom: 15px;
+    text-decoration: none;
+    display: block;
+}
+
+.sidebar a i {
+    margin-right: 8px;
+}
+
+.post-job-form {
+    flex: 1;
+    padding: 30px;
+    background-color: #f4f4f4;
+}
+
+.post-job-form h2 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #333;
+}
+
+.post-job-form form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.post-job-form label {
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+.post-job-form input,
+.post-job-form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.post-job-form button {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.post-job-form button:hover {
+    background-color: #005fa3;
+}
+
+/*notification*/
+.notification-section {
+  margin-bottom: 30px;
+  padding: 10px;
+}
+
+.notification-section h2 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #0077cc;
+  padding-bottom: 8px;
+}
+
+.notification-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  padding: 20px;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.notification-card:hover {
+  transform: translateY(-3px);
+}
+
+.success-card {
+  border-left: 6px solid #28a745;
+}
+
+.warning-card {
+  border-left: 6px solid #ffc107;
+}
+
+.notification-card p {
+  margin: 5px 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+

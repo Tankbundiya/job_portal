@@ -1,0 +1,169 @@
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+    flex-wrap: wrap;
+}
+
+.sidebar {
+    width: 220px;
+    background-color: #0077cc;
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.sidebar h3 {
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar ul li i {
+    margin-right: 8px;
+}
+
+.sidebar ul li a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.sidebar ul li a:hover {
+    text-decoration: underline;
+}
+
+.main-content {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center content horizontally */
+}
+
+.main-content h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: #333;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.card {
+    background-color: #e1e7ec;
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1 1 250px;
+    height: 180px; /* 👈 Set your desired height here */
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+.card h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+    font-size: 20px;
+}
+
+.card p {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/*company.php*/
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+    flex-wrap: wrap;
+}
+
+.sidebar {
+    width: 220px;
+    background-color: #0077cc;
+    color: white;
+    padding: 20px;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #ccc;
+}
+
+th {
+    background-color: #0077cc;
+    color: white;
+}
+
+.btn {
+    padding: 6px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-right: 6px;
+    font-size: 14px;
+    color: white;
+}
+
+.btn.verify { background-color: green; }
+.btn.unverify { background-color: orange; }
+.btn.edit { background-color: #0077cc; }
+.btn.delete { background-color: red; }
+
+/*notification*/
+.notification-card {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.note {
+  border-left: 4px solid #0077cc;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  background: #f9f9f9;
+  border-radius: 5px;
+  font-size: 16px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.note.success { border-color: #28a745; }
+
+.note.message { border-color: #ffc107; }

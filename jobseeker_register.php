@@ -1,0 +1,90 @@
+<?php
+include 'db.php';
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = $_POST['full_name'];
+    $email = $_POST['email'];
+    $mobile = $_POST['mobile'];
+    $password = $_POST['password'];
+    $confirm_password = $_POST['confirm_password'];
+    $gender = $_POST['gender'];
+    $birthdate = $_POST['birthdate'];
+    $age = $_POST['age'];
+
+    // Server-side password check
+    if ($password !== $confirm_password) {
+               echo "<script>
+                alert('❌ Password and Confirm Password do not match!');
+                window.history.back();
+              </script>";       
+    exit();
+    }
+
+    // Server-side mobile validation (basic 10-digit check)
+    if (!preg_match('/^\d{10}$/', $mobile)) {
+        echo "<script>alert('❌ Invalid Mobile Number. Enter 10 digits only.'); window.history.back();</script>";
+        exit();
+    }
+
+    $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+
+    // Upload image
+    $photo_name = $_FILES['profile_photo']['name'];
+    $photo_tmp = $_FILES['profile_photo']['tmp_name'];
+    move_uploaded_file($photo_tmp, "uploads/" . $photo_name);
+
+    $sql = "INSERT INTO job_seekers (full_name, email, mobile, password, gender, birthdate, age, profile_photo) 
+            VALUES ('$name', '$email', '$mobile', '$hashed_password', '$gender', '$birthdate', '$age', '$photo_name')";
+
+    if ($conn->query($sql)) {
+        echo "<script>alert('✅ Registered Successfully!'); window.location.href='login.php';</script>";
+    } else {
+        echo "<script>alert('❌ Error: " . $conn->error . "'); window.history.back();</script>";
+    }
+}
+?>
+
+
+<?php include 'header.php'; ?>
+
+<div class="register-container">
+  <h2>Job Seekers Registration</h2>
+  <form action="jobseeker_register.php" method="post" enctype="multipart/form-data">
+
+    <label for="full_name">Full Name</label>
+  <input type="text" id="full_name" name="full_name" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="mobile">Mobile Number</label>
+    <input type="text" id="mobile" name="mobile" pattern="\d{10}" 
+    title="Please enter exactly 10 digits" maxlength="10" required >
+
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender" required>
+      <option value="">Select</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+
+     <label for="birthdate">Birthdate</label>
+  <input type="date" id="birthdate" name="birthdate" required>
+
+     <label for="age">Age</label>
+    <input type="number" id="age" name="age" required>
+
+    <label for="profile_photo">Profile Photo</label>
+    <input type="file" id="profile_photo" name="profile_photo" accept="image/*" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+
+    <label for="confirm_password">Confirm Password</label>
+    <input type="password" id="confirm_password" name="confirm_password" required>
+
+    <button type="submit">Register</button>
+  </form>
+</div>
+
+<?php include 'footer.php'; ?>

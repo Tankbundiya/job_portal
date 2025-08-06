@@ -1,0 +1,149 @@
+.dashboard-container {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: #0077cc;
+  color: white;
+  padding: 20px;
+  width: 220px;
+  height: 100vh;
+  flex-shrink: 0;
+}
+
+.sidebar h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.sidebar li {
+  margin-bottom: 15px;
+}
+
+.sidebar a {
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  text-decoration: underline;
+}
+
+/* Shared Content Section */
+.profile-content,
+.notification-content {
+  flex-grow: 1;
+  padding: 30px;
+  background: #f9f9f9;
+  box-sizing: border-box;
+}
+
+/* Profile Page Styles */
+.profile-box {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
+
+.profile-pic {
+  height: 120px;
+  width: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+.profile-box h3 {
+  margin-bottom: 15px;
+}
+
+.profile-box p {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.profile-buttons {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: nowrap;
+}
+
+.profile-buttons .btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  min-width: 100px;
+  text-align: center;
+}
+
+.edit {
+  background-color: #78bff1;
+  color: black;
+}
+
+.save {
+  background-color: #28a745;
+  color: white;
+}
+
+.delete {
+  background-color: #dc3545;
+  color: white;
+}
+
+/*  Notification Page */
+.notification-content {
+  flex-grow: 1;
+  padding: 30px;
+  background: #f9f9f9;
+  box-sizing: border-box;
+}
+.notification-content h2 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #0077cc;
+  padding-bottom: 8px;
+}
+
+.notification-card {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease;
+}
+.notification-card:hover {
+  transform: translateY(-3px);
+}
+
+.note {
+  border-left: 4px solid #0077cc;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  background: #f9f9f9;
+  border-radius: 5px;
+}
+
+.note.message {
+  border-color: #28a745;
+}
+
+

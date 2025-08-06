@@ -1,0 +1,100 @@
+/* Responsive Tables */
+@media (max-width: 768px) {
+  .admin-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .sidebar li {
+    display: flex;
+    justify-content: center;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .main-content {
+    padding: 10px;
+  }
+
+  .company-list table,
+  .company-list thead,
+  .company-list tbody,
+  .company-list th,
+  .company-list td,
+  .company-list tr {
+    display: block;
+  }
+
+  .company-list tr {
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    padding: 10px;
+  }
+
+  .company-list td {
+    padding-left: 50%;
+    position: relative;
+  }
+
+  .company-list td::before {
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    width: 45%;
+    white-space: nowrap;
+    font-weight: bold;
+  }
+
+  .company-list td:nth-of-type(1)::before {
+    content: "Logo";
+  }
+
+  .company-list td:nth-of-type(2)::before {
+    content: "Company Name";
+  }
+
+  .company-list td:nth-of-type(3)::before {
+    content: "Email";
+  }
+
+  .company-list td:nth-of-type(4)::before {
+    content: "Website";
+  }
+
+  .company-list td:nth-of-type(5)::before {
+    content: "Actions";
+  }
+}
+
+/*notification*/
+@media (max-width: 768px) {
+  .notification-card {
+    padding: 15px;
+    margin-bottom: 20px;
+  }
+
+  .note {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notification-card {
+    padding: 12px;
+  }
+
+  .note {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+}
