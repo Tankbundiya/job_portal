@@ -4,7 +4,7 @@
   flex-wrap: wrap;
   
 }
-
+/*sodebar*/
 .sidebar {
   width: 220px;
   background-color: #0077cc;
@@ -42,7 +42,7 @@
 .sidebar ul li a:hover {
   text-decoration: underline;
 }
-
+/*home*/
 .main-content {
   flex: 1;
   padding: 20px;
@@ -94,7 +94,7 @@
   font-size: 24px;
   font-weight: bold;
 }
-
+/*tables-comapany,jobseeker*/
 .content {
   flex: 1;
   padding: 20px;
@@ -129,10 +129,8 @@ th {
 
 .btn.verify { background-color: green; }
 .btn.unverify { background-color: orange; }
-.btn.edit { background-color: #0077cc; }
+.btn.block { background-color: #0077cc; }
 .btn.delete { background-color: red; }
-
-
 
 /* Notifications */
 .notification-card {

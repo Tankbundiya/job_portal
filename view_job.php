@@ -5,13 +5,14 @@ include 'header.php';
 $result = mysqli_query($conn, "SELECT * FROM jobs ORDER BY id DESC");
 ?>
 
-<link rel="stylesheet" href="view_job.css">
+<link rel="stylesheet" href="style2.css">
 
 <div class="view-job-container">
     <h2 class="view-job-heading">Find Your Dream Job....</h2>
 
     <div class="search-box">
-        <input type="text" placeholder="Search for jobs..." id="jobSearchInput">
+        <input type="search" placeholder="Search for jobs..." id="jobSearchInput">
+        <i class="fa fa-search"></i>
     </div>
 
     <div class="job-list" id="jobList">
@@ -35,6 +36,7 @@ document.getElementById('jobSearchInput').addEventListener('keyup', function () 
     let input = this.value.toLowerCase();
     let jobBoxes = document.querySelectorAll('.job-box');
 
+    
     jobBoxes.forEach(function (box) {
         let text = box.textContent.toLowerCase();
         box.style.display = text.includes(input) ? '' : 'none';

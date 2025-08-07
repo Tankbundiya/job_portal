@@ -33,7 +33,7 @@ include '../db.php';
                     echo "<td>" . ($row['verified'] ? 'Verified' : 'Not Verified') . "</td>";
                     echo "<td>
                             <a href='verify_company.php?id={$row['id']}&status=" . ($row['verified'] ? '0' : '1') . "' class='btn " . ($row['verified'] ? 'unverify' : 'verify') . "'>" . ($row['verified'] ? 'Unverify' : 'Verify') . "</a>
-                            <a href='edit_company.php?id={$row['id']}' class='btn edit'>Edit</a>
+                            <a href='edit_company.php?id={$row['id']}' class='btn block'>Block</a>
                             <a href='delete_company.php?id={$row['id']}' class='btn delete' onclick='return confirm(\"Delete this company?\")'>Delete</a>
                           </td>";
                     echo "</tr>";
