@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Aug 05, 2025 at 06:11 PM
+-- Generation Time: Aug 23, 2025 at 07:08 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -86,7 +86,8 @@ CREATE TABLE `contact_messages` (
 
 INSERT INTO `contact_messages` (`id`, `name`, `email`, `message`, `created_at`) VALUES
 (1, 'avani', 'avani@gmail.com', 'hello good morning', '2025-07-31 16:22:03'),
-(2, 'meera', 'mera@gmail.com', 'hello! how are you? which job is avalable for fresers', '2025-08-01 09:44:12');
+(2, 'meera', 'mera@gmail.com', 'hello! how are you? which job is avalable for fresers', '2025-08-01 09:44:12'),
+(3, 'aarya', 'aarya12@gmail.com', 'hii i need to job i have a part time worker', '2025-08-20 10:40:16');
 
 -- --------------------------------------------------------
 
@@ -115,7 +116,8 @@ INSERT INTO `jobs` (`id`, `company_id`, `job_title`, `location`, `job_type`, `qu
 (1, 2, 'accuntant', 'ahamdabad', 'abcd', 'df', '2', '2', 'ghgfhgfhg', '2025-08-01 10:33:44'),
 (2, 2, 'hr', 'edf', 'abcd', 'gfhggfff', 'ghgdd', 'fgf', 'dgfgdgfd\r\n\r\n', '2025-08-01 10:48:51'),
 (3, 2, 'clark', 'mumbai', 'manager', 'bcom', '2years', '3', 'hello...', '2025-08-01 14:24:35'),
-(4, 2, 'accuntant', 'mumbai', 'fgfd', 'ret', 'edf', 'werertge', 'etrytryt', '2025-08-02 11:12:41');
+(4, 2, 'accuntant', 'mumbai', 'fgfd', 'ret', 'edf', 'werertge', 'etrytryt', '2025-08-02 11:12:41'),
+(5, 2, 'clark', 'vadodara', 'df', 'bcom', '2', 'fgf', 'fhkjehfhf', '2025-08-20 10:52:35');
 
 -- --------------------------------------------------------
 
@@ -142,7 +144,8 @@ CREATE TABLE `job_seekers` (
 
 INSERT INTO `job_seekers` (`id`, `full_name`, `email`, `mobile`, `password`, `gender`, `birthdate`, `age`, `profile_photo`, `created_at`) VALUES
 (1, 'mehul', 'mehul@gmail.com', '9234578909', '$2y$10$AEgHZgxd.UVI/4hbjmglg.NpAiCn0PUdKNJoL8y.2F768VA8ZfTEO', 'male', '2025-07-02', 23, 'waranont-joe-T7qyLNPwgKA-unsplash.jpg', '2025-07-24 11:17:59'),
-(3, 'savi chahvan', 'savi@gmail.com', '9234578909', '$2y$10$H6jlofHawpebNCUIsLTQgOdnGeVcJ4EaZdDsoCrrtAc0.0s5bomAW', 'female', '2025-07-18', 23, 'william-warby-ld4wZGqlLF4-unsplash.jpg', '2025-07-29 10:41:00');
+(3, 'savi chahvan', 'savi@gmail.com', '9234578909', '$2y$10$H6jlofHawpebNCUIsLTQgOdnGeVcJ4EaZdDsoCrrtAc0.0s5bomAW', 'female', '2025-07-18', 23, 'william-warby-ld4wZGqlLF4-unsplash.jpg', '2025-07-29 10:41:00'),
+(7, 'aaradhna', 'aarya12@gmail.com', '1233456664', '$2y$10$0coMpyqZt4xvBV6LIdgDKeE11gpYAJdiwiPesc5..NmC9lK/vA7Sa', 'male', '2025-08-12', 23, 'Shivling Wallpaper.jpg', '2025-08-23 16:58:37');
 
 -- --------------------------------------------------------
 
@@ -162,7 +165,36 @@ CREATE TABLE `job_seekers_notifications` (
 --
 
 INSERT INTO `job_seekers_notifications` (`id`, `job_id`, `message`, `created_at`) VALUES
-(1, 4, '📢 New job posted: accuntant in mumbai', '2025-08-02 11:12:41');
+(1, 4, '📢 New job posted: accuntant in mumbai', '2025-08-02 11:12:41'),
+(2, 5, '📢 New job posted: clark in vadodara', '2025-08-20 10:52:35');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `resumes`
+--
+
+CREATE TABLE `resumes` (
+  `id` int(11) NOT NULL,
+  `jobseeker_id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `education` text NOT NULL,
+  `experience` text NOT NULL,
+  `skills` varchar(255) NOT NULL,
+  `projects` text NOT NULL,
+  `resume_file` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `resumes`
+--
+
+INSERT INTO `resumes` (`id`, `jobseeker_id`, `name`, `email`, `education`, `experience`, `skills`, `projects`, `resume_file`, `created_at`, `updated_at`) VALUES
+(1, 1, 'fjhh', 'n123@gmail.com', 'qqqqq', 'rttt\r\n', 'e', 'zzzz', '1755967599_Screenshot 2025-08-20 161620.png', '2025-08-23 16:19:35', '2025-08-23 16:56:48'),
+(2, 7, 'er', 'aarya12@gmail.com', 'fdfg\r\n', 'fgfg', 'dff', 'dfg\r\n', '', '2025-08-23 16:59:23', '2025-08-23 16:59:23');
 
 --
 -- Indexes for dumped tables
@@ -209,6 +241,13 @@ ALTER TABLE `job_seekers_notifications`
   ADD KEY `job_id` (`job_id`);
 
 --
+-- Indexes for table `resumes`
+--
+ALTER TABLE `resumes`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_jobseeker_resume` (`jobseeker_id`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -228,25 +267,31 @@ ALTER TABLE `companies`
 -- AUTO_INCREMENT for table `contact_messages`
 --
 ALTER TABLE `contact_messages`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `jobs`
 --
 ALTER TABLE `jobs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `job_seekers`
 --
 ALTER TABLE `job_seekers`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `job_seekers_notifications`
 --
 ALTER TABLE `job_seekers_notifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `resumes`
+--
+ALTER TABLE `resumes`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Constraints for dumped tables
@@ -263,6 +308,12 @@ ALTER TABLE `jobs`
 --
 ALTER TABLE `job_seekers_notifications`
   ADD CONSTRAINT `job_seekers_notifications_ibfk_1` FOREIGN KEY (`job_id`) REFERENCES `jobs` (`id`);
+
+--
+-- Constraints for table `resumes`
+--
+ALTER TABLE `resumes`
+  ADD CONSTRAINT `fk_jobseeker_resume` FOREIGN KEY (`jobseeker_id`) REFERENCES `job_seekers` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

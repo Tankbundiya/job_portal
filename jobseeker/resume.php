@@ -1,57 +1,88 @@
 <?php
 session_start();
 include '../header.php';
-include 'sidebar.php';
 include '../db.php';
+
+// Agar login nahi hai to rok do
+if (!isset($_SESSION['jobseeker_id'])) {
+    echo "<script>alert('Please login first'); window.location.href='../login.php';</script>";
+    exit();
+}
+
+$jobseeker_id = $_SESSION['jobseeker_id'];
+$resumeData = null;
+
+// Check if resume already exists
+$sql = "SELECT * FROM resumes WHERE jobseeker_id='$jobseeker_id' LIMIT 1";
+$result = mysqli_query($conn, $sql);
+
+if (mysqli_num_rows($result) > 0) {
+    $resumeData = mysqli_fetch_assoc($result);
+}
 ?>
+
+
+<link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="jobseeker.css">
-<link rel="stylesheet" href="responsive.css">
+
+<div class="main-container">
+    <?php include 'sidebar.php'; ?>
+    <div class="content">
+        <h2 class="page-title">My Resume</h2>
+
+        <form action="resume2.php" method="post" enctype="multipart/form-data" class="resume-form">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" name="name" required
+                    value="<?php echo $resumeData ? htmlspecialchars($resumeData['name']) : ''; ?>">
+            </div>
+
+            <div class="form-group">
+                <label>E-Mail</label>
+                <input type="email" name="email" required
+                    value="<?php echo $resumeData ? htmlspecialchars($resumeData['email']) : ''; ?>">
+            </div>
+
+            <div class="form-group">
+                <label>Education</label>
+                <textarea name="education" required><?php echo $resumeData ? htmlspecialchars($resumeData['education']) : ''; ?></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Work Experience</label>
+                <textarea name="experience" required><?php echo $resumeData ? htmlspecialchars($resumeData['experience']) : ''; ?></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Skills</label>
+                <input type="text" name="skills" required
+                    value="<?php echo $resumeData ? htmlspecialchars($resumeData['skills']) : ''; ?>">
+            </div>
+
+            <div class="form-group">
+                <label>Project Details</label>
+                <textarea name="projects" required><?php echo $resumeData ? htmlspecialchars($resumeData['projects']) : ''; ?></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Document</label>
+                <input type="file" name="resume_file">
+                <?php if ($resumeData && $resumeData['resume_file']) { ?>
+                    <p>📂 Current File: 
+                    <a href="../uploads/resumes/<?php echo $resumeData['resume_file']; ?>" target="_blank">
+                        View
+                    </a>
+                    </p>
+                <?php } ?>
+            </div>
 
 
-<div class="content">
-    <h2 class="page-title">My Resume</h2>
-
-    <form action="resume.php" method="POST" enctype="multipart/form-data" class="resume-form">
-        <div class="form-group">
-            <label for="name">Full Name</label>
-            <input type="text" id="name" name="name" >
-        </div>
-
-        <div class="form-group">
-            <label for="email">E-Mail</label>
-            <input type="email" id="email" name="email" >
-        </div>
-
-        <div class="form-group">
-            <label for="education">Education</label>
-            <textarea id="education" name="education" ></textarea>
-        </div>
-
-        <div class="form-group">
-            <label for="experience">Work Experience</label>
-            <textarea id="experience" name="experience" ></textarea>
-        </div>
-
-        <div class="form-group">
-            <label for="skills">Skills</label>
-            <input type="text" id="skills" name="skills" placeholder="Enter your skills">
-        </div>
-
-        <div class="form-group">
-            <label for="projects">Project Details</label>
-            <textarea id="projects" name="projects" placeholder="Enter your project details"></textarea>
-        </div>
-
-        <div class="form-group">
-            <label for="resume_doc">Upload Resume Document</label>
-            <input type="file" id="resume_doc" name="resume_doc">
-        </div>
-
-        <div class="form-actions">
-            <button type="button" class="btn edit-btn">Edit</button>
-            <button type="submit" class="btn save-btn">Save</button>
-        </div>
-    </form>
+            <div class="form-actions">
+                <button type="submit" name="save" class="btn save-btn">Save</button>
+                <button type="submit" name="download" class="btn download-btn">Download</button>
+            </div>
+        </form>
+    </div>
 </div>
 
 <?php include '../footer.php'; ?>

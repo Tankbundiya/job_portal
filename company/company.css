@@ -92,30 +92,15 @@
     min-height: 90vh;
 }
 
-.sidebar {
-    width: 220px;
-    background-color: #0077cc;
-    color: white;
-    padding: 20px;
-    box-sizing: border-box;
-}
-
-.sidebar h3,
-.sidebar a {
-    color: white;
-    margin-bottom: 15px;
-    text-decoration: none;
-    display: block;
-}
-
-.sidebar a i {
-    margin-right: 8px;
-}
-
 .post-job-form {
     flex: 1;
     padding: 30px;
-    background-color: #f4f4f4;
+    max-width: 600px;
+    margin: 90px auto;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    background-color: #fff;
 }
 
 .post-job-form h2 {
