@@ -32,6 +32,7 @@ if ($result->num_rows == 1) {
 
 <link rel="stylesheet" href="jobseeker.css">
 <link rel="stylesheet" href="responsive.css">
+
 <div class="dashboard-container">
  <?php include 'sidebar.php' ?> 
   <main class="profile-content">

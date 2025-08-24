@@ -22,11 +22,12 @@ if (mysqli_num_rows($result) > 0) {
 ?>
 
 
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="responsive.css">
 <link rel="stylesheet" href="jobseeker.css">
 
-<div class="main-container">
+<div class="dashboard-container">
     <?php include 'sidebar.php'; ?>
+
     <div class="content">
         <h2 class="page-title">My Resume</h2>
 

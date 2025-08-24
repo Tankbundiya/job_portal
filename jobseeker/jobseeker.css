@@ -147,11 +147,6 @@
 }
 
 /*resume page*/
-.main-container {
-    display: flex;
-    flex-wrap: wrap;
-}
-
 .content {
     flex: 1;
     min-width: 280px;
@@ -231,18 +226,4 @@
     background: #219150;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .main-container {
-        flex-direction: column;
-    }
-
-    .form-actions {
-        flex-direction: column;
-    }
-
-    .btn {
-        width: 100%;
-    }
-}
 
