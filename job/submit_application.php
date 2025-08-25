@@ -1,6 +1,6 @@
 <?php
-include 'session_check.php';
-include 'db.php';
+include '../session_check.php';
+include '../db.php';
 
 if (!isset($_SESSION['jobseeker_id'])) {
     header("Location: login.php");

@@ -1,6 +1,6 @@
 <?php
-include 'db.php';
-include 'header.php';
+include '../db.php';
+include '../header.php';
 
 $result = mysqli_query($conn, "SELECT * FROM jobs ORDER BY id DESC");
 ?>
@@ -45,4 +45,4 @@ document.getElementById('jobSearchInput').addEventListener('keyup', function () 
 </script>
 
 
-<?php include 'footer.php'; ?>
+<?php include '../footer.php'; ?>

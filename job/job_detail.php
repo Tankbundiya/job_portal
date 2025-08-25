@@ -1,10 +1,10 @@
 <?php
-include 'db.php';
-include 'header.php';
+include '../db.php';
+include '../header.php';
 
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
     echo "<p>Invalid job ID</p>";
-    include 'footer.php';
+    include '../footer.php';
     exit;
 }
 
@@ -20,7 +20,7 @@ $result = mysqli_query($conn, $query);
 // 🛠 Check for query errors before using $result
 if (!$result) {
     echo "<p>Query failed: " . mysqli_error($conn) . "</p>";
-    include 'footer.php';
+    include '../footer.php';
     exit;
 }
 
@@ -28,7 +28,7 @@ if (mysqli_num_rows($result) == 1) {
     $job = mysqli_fetch_assoc($result);
 } else {
     echo "<p>Job not found.</p>";
-    include 'footer.php';
+    include '../footer.php';
     exit;
 }
 ?>
@@ -38,7 +38,7 @@ if (mysqli_num_rows($result) == 1) {
 <div class="job-detail-container">
     <div class="company-info">
         <?php if (!empty($job['logo'])): ?>
-            <img src="uploads/<?= htmlspecialchars($job['logo']) ?>" alt="Company Logo" class="company-logo">
+            <img src="../uploads/<?= htmlspecialchars($job['logo']) ?>" alt="Company Logo" class="company-logo">
         <?php endif; ?>
         <h3 class="company-name"><?= htmlspecialchars($job['company_name']) ?></h3>
         <p class="company-address"><strong> <?= htmlspecialchars($job['email']) ?></strong></p>
@@ -57,4 +57,4 @@ if (mysqli_num_rows($result) == 1) {
     </div>
 </div>
 
-<?php include 'footer.php'; ?>
+<?php include '../footer.php'; ?>

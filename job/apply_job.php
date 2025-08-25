@@ -1,15 +1,15 @@
 <?php
-include 'session_check.php';
+include '../session_check.php';
 if (!isset($_SESSION['jobseeker_id'])) {
     header("Location: login.php");
     exit();
 }
-include 'db.php';
-include 'header.php';
+include '../db.php';
+include '../header.php';
 
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
     echo "<p>Invalid job ID</p>";
-    include 'footer.php';
+    include '../footer.php';
     exit;
 }
 
@@ -20,7 +20,7 @@ if (mysqli_num_rows($result) == 1) {
     $job = mysqli_fetch_assoc($result);
 } else {
     echo "<p>Job not found.</p>";
-    include 'footer.php';
+    include '../footer.php';
     exit;
 }
 ?>
@@ -50,4 +50,4 @@ if (mysqli_num_rows($result) == 1) {
     </form>
 </div>
 
-<?php include 'footer.php'; ?>
+<?php include '../footer.php'; ?>

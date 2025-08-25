@@ -3,13 +3,11 @@ include '../session_check.php';
 include '../db.php';
 include '../header.php';
 
-// 🔐 Check if logged in
 if (!isset($_SESSION['jobseeker_id'])) {
     echo "<script>alert('Please login first'); window.location.href = '../login.php';</script>";
     exit();
 }
 
-// 🔎 Get company info from DB
 $jobseeker_id = $_SESSION['jobseeker_id'];
 $sql = "SELECT * FROM job_seekers WHERE id = $jobseeker_id";
 $result = $conn->query($sql);

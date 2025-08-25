@@ -21,7 +21,7 @@
   <div class="box">
     <h2>Explore Job Listings</h2>
     <p>Search and browse jobs by category or location.</p>
-    <a href="view_job.php" class="btn">View Jobs</a>
+    <a href="job/view_job.php" class="btn">View Jobs</a>
   </div>
 
 </div>
