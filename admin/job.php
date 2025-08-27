@@ -1,7 +1,14 @@
 <?php
 include '../header.php';
 include '../db.php';
+include '../session_check.php';
+session_start();
+if (!isset($_SESSION['admin_id'])) {
+    echo "<script>alert('Please login first'); window.location.href = '../login.php';</script>";
+    exit();  
+}
 ?>
+
 
 <link rel="stylesheet" href="admin.css">
 <link rel="stylesheet" href="responsive.css">
@@ -23,7 +30,6 @@ include '../db.php';
             </thead>
             <tbody>
                 <?php
-                // Fetch all jobs with company name
                 $sql = "SELECT jobs.id, jobs.job_title, jobs.location, jobs.created_at, companies.company_name
                 FROM jobs
                 INNER JOIN companies ON jobs.company_id = companies.id

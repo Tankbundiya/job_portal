@@ -3,7 +3,6 @@ session_start();
 include '../header.php';
 include '../db.php';
 
-// Agar login nahi hai to rok do
 if (!isset($_SESSION['jobseeker_id'])) {
     echo "<script>alert('Please login first'); window.location.href='../login.php';</script>";
     exit();
@@ -12,7 +11,6 @@ if (!isset($_SESSION['jobseeker_id'])) {
 $jobseeker_id = $_SESSION['jobseeker_id'];
 $resumeData = null;
 
-// Check if resume already exists
 $sql = "SELECT * FROM resumes WHERE jobseeker_id='$jobseeker_id' LIMIT 1";
 $result = mysqli_query($conn, $sql);
 

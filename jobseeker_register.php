@@ -13,16 +13,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Server-side password check
     if ($password !== $confirm_password) {
-               echo "<script>
+        echo "<script>
                 alert('❌ Password and Confirm Password do not match!');
                 window.history.back();
-              </script>";       
-    exit();
+              </script>";
+        exit();
     }
 
     // Server-side mobile validation (basic 10-digit check)
     if (!preg_match('/^\d{10}$/', $mobile)) {
         echo "<script>alert('❌ Invalid Mobile Number. Enter 10 digits only.'); window.history.back();</script>";
+        exit();
+    }
+
+    // 🔍 Check if email already exists
+    $checkEmail = "SELECT * FROM job_seekers WHERE email='$email'";
+    $result = $conn->query($checkEmail);
+
+    if ($result->num_rows > 0) {
+        echo "<script>
+                alert('❌ This Email is already registered! Please use another email.');
+                window.history.back();
+              </script>";
         exit();
     }
 
@@ -33,8 +45,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $photo_tmp = $_FILES['profile_photo']['tmp_name'];
     move_uploaded_file($photo_tmp, "uploads/" . $photo_name);
 
-    $sql = "INSERT INTO job_seekers (full_name, email, mobile, password, gender, birthdate, age, profile_photo) 
-            VALUES ('$name', '$email', '$mobile', '$hashed_password', '$gender', '$birthdate', '$age', '$photo_name')";
+    $sql = "INSERT INTO job_seekers (full_name, email, mobile, password, gender, birthdate, age, profile_photo, status) 
+            VALUES ('$name', '$email', '$mobile', '$hashed_password', '$gender', '$birthdate', '$age', '$photo_name','active')";
 
     if ($conn->query($sql)) {
         echo "<script>alert('✅ Registered Successfully!'); window.location.href='login.php';</script>";
@@ -43,6 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 ?>
+
 
 
 <?php include 'header.php'; ?>

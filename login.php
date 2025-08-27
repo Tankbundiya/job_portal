@@ -8,9 +8,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $loginType = $_POST['login'];
 
     if ($loginType == "Job Seekers") {
+       
         $sql = "SELECT * FROM job_seekers WHERE email='$email'";
+        $result = mysqli_query($conn, $sql);
+        $row = mysqli_fetch_assoc($result);
+        if ($row) {
+            if ($row['status'] == 'blocked') {
+                echo "<script>alert('❌ Your account has been blocked. Please contact admin.'); window.location.href='login.php';</script>";
+                exit();
+            }    
+    }
+
     } elseif ($loginType == "Company") {
-        $sql = "SELECT * FROM companies WHERE email='$email'";
+         $sql = "SELECT * FROM companies WHERE email='$email'";
+        $result = mysqli_query($conn, $sql);
+        $row = mysqli_fetch_assoc($result);
+        if ($row) {
+            if ($row['status'] == 'blocked') {
+                echo "<script>alert('❌ Your company account has been blocked. Please contact admin.'); window.location.href='login.php';</script>";
+                exit();
+            }    
+        }
     } elseif ($loginType == "Admin") {
         $sql = "SELECT * FROM admins WHERE email='$email'";
     }

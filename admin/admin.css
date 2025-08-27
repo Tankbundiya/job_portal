@@ -130,6 +130,7 @@ th {
 .btn.verify { background-color: green; }
 .btn.unverify { background-color: orange; }
 .btn.block { background-color: #0077cc; }
+.btn.unblock { background-color: #0077cc; }
 .btn.delete { background-color: red; }
 
 /* Notifications */

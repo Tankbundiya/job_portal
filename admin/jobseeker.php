@@ -1,6 +1,12 @@
 <?php
 include '../header.php';
 include '../db.php';
+include '../session_check.php';
+session_start();
+if (!isset($_SESSION['admin_id'])) {
+    echo "<script>alert('Please login first'); window.location.href = '../login.php';</script>";
+    exit();  
+}
 ?>
 
 <link rel="stylesheet" href="admin.css">
@@ -30,8 +36,11 @@ include '../db.php';
                     echo "<td>{$row['full_name']}</td>";
                     echo "<td>{$row['email']}</td>";
                      echo "<td>
-                                <a href='block_jobseeker.php?id={$row['id']}' class='btn block' onclick='return confirm(\"Block this job seeker?\")'>Block</a>
-                                <a href='delete_jobseeker.php?id={$row['id']}' class='btn delete' onclick='return confirm(\"Delete this job seeker?\")'>Delete</a>
+                                <a href='jobseeker_action.php?id={$row['id']}&action=" . ($row['status'] == 'blocked' ? 'unblock' : 'block') . "' class='btn " . ($row['status'] == 'blocked' ? 'unblock' : 'block') . "' 
+                                    onclick='return confirm(\"" . ($row['status'] == 'blocked' ? 'Unblock this job seeker?' : 'Block this job seeker?') . "\")'>
+                                    " . ($row['status'] == 'blocked' ? 'Unblock' : 'Block') . "</a>                          
+                          
+                                <a href='jobseeker_action.php?id={$row['id']}&action=delete' class='btn delete' onclick='return confirm(\"Delete this job seeker?\")'>Delete</a>
                                 <a href='view_jobseeker.php?id={$row['id']}' class='btn edit'>View</a>
                             </td>";
                     echo "</tr>";

@@ -17,15 +17,34 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 
+    // 🔍 Check if email already exists
+    $check = $conn->query("SELECT * FROM companies WHERE email='$email'");
+    if ($check->num_rows > 0) {
+        $row = $check->fetch_assoc();
+        if ($row['status'] == 'blocked') {
+            echo "<script>
+                    alert('❌ This email is blocked by Admin. You cannot register again.');
+                    window.location.href='login.php';
+                  </script>";
+            exit();
+        } else {
+            echo "<script>
+                    alert('❌ This email is already registered. Please login.');
+                    window.location.href='login.php';
+                  </script>";
+            exit();
+        }
+    }
+
+    // ✅ If email not found then register new
     $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
     $logo_name = $_FILES['logo']['name'];
     $logo_tmp = $_FILES['logo']['tmp_name'];
     move_uploaded_file($logo_tmp, "uploads/" . $logo_name);
 
-    // Insert into companies table
-    $sql = "INSERT INTO companies (company_name, hr_name, email, address, logo, password) 
-            VALUES ('$company_name', '$hr_name', '$email', '$address', '$logo_name', '$hashed_password')";
+    $sql = "INSERT INTO companies (company_name, hr_name, email, address, logo, password, status) 
+            VALUES ('$company_name', '$hr_name', '$email', '$address', '$logo_name', '$hashed_password','active')";
 
     if ($conn->query($sql)) {
         echo "<script>
@@ -40,6 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 ?>
+
 
 
 

@@ -1,6 +1,13 @@
 <?php
 include '../header.php';
 include '../db.php';
+include '../session_check.php';
+session_start();
+
+if (!isset($_SESSION['admin_id'])) {
+    echo "<script>alert('Please login first'); window.location.href = '../login.php';</script>";
+    exit();  
+}
 ?>
 
 <link rel="stylesheet" href="admin.css">
@@ -33,9 +40,14 @@ include '../db.php';
                     echo "<td>" . ($row['verified'] ? 'Verified' : 'Not Verified') . "</td>";
                     echo "<td>
                             <a href='verify_company.php?id={$row['id']}&status=" . ($row['verified'] ? '0' : '1') . "' class='btn " . ($row['verified'] ? 'unverify' : 'verify') . "'>" . ($row['verified'] ? 'Unverify' : 'Verify') . "</a>
-                            <a href='edit_company.php?id={$row['id']}' class='btn block'>Block</a>
-                            <a href='delete_company.php?id={$row['id']}' class='btn delete' onclick='return confirm(\"Delete this company?\")'>Delete</a>
-                          </td>";
+                           
+                            <a href='action.php?id={$row['id']}&action=" . ($row['status'] == 'blocked' ? 'unblock' : 'block') . "' class='btn " . ($row['status'] == 'blocked' ? 'unblock' : 'block') . "' 
+                                    onclick='return confirm(\"" . ($row['status'] == 'blocked' ? 'Unblock this job seeker?' : 'Block this job seeker?') . "\")'>
+                                    " . ($row['status'] == 'blocked' ? 'Unblock' : 'Block') . "</a>                          
+                          
+                            <a href='action.php?id={$row['id']}&action=delete' class='btn delete' onclick='return confirm(\"Delete this job seeker?\")'>Delete</a>
+                         
+                            </td>";
                     echo "</tr>";
                 }
                 ?>

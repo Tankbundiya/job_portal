@@ -3,7 +3,6 @@ include '../db.php';
 include '../header.php';
 session_start();
 
-// 🔐 Check company login
 if (!isset($_SESSION['company_id'])) {
     echo "<script>alert('Please login first'); window.location.href='../login.php';</script>";
     exit();
@@ -11,7 +10,6 @@ if (!isset($_SESSION['company_id'])) {
 
 $company_id = $_SESSION['company_id'];
 
-// Fetch applications for this company
 $query = mysqli_query($conn, "SELECT a.*, j.job_title 
                               FROM applications a 
                               JOIN jobs j ON a.job_id = j.id 

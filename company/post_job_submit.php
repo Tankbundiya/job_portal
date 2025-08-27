@@ -1,9 +1,10 @@
 <?php
-include '../db.php';
 include '../session_check.php';
-
+include '../db.php';
+session_start();
 if (!isset($_SESSION['company_id'])) {
-    die("❌ Session not found. Please log in.");
+    echo "<script>alert('Please login first'); window.location.href = '../login.php';</script>";
+    exit();
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
