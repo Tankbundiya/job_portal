@@ -16,10 +16,11 @@
   }
 
   .sidebar {
-    width: 100%;
-    height: auto;
+     width: 100% !important; 
+    max-width: 100% !important;
+    height: auto !important;
     text-align: center;
-    padding: 15px;
+    margin-bottom: 15px;
   }
 
   .profile-content {
@@ -68,15 +69,78 @@
 
 /* resume page */
 @media (max-width: 768px) {
-    .dashboard-container{
-        flex-direction: column;
+    .dashboard-container {
+        flex-direction: column;   
+    }
+
+    .content {
+        margin: 15px auto;       
+        max-width: 95%;           
     }
 
     .form-actions {
-        flex-direction: column;
+        flex-direction: column;        
     }
 
     .btn {
         width: 100%;
     }
 }
+
+@media (max-width: 480px) {
+    .content {
+        padding: 15px;
+    }
+
+    .page-title {
+        font-size: 1.4rem;
+    }
+
+    .resume-form input,
+    .resume-form textarea {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+
+    .btn {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+}
+
+
+/*apply job page*/
+@media (max-width: 768px) {
+    .application-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .application-table th,
+    .application-table td {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .container h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 500px) {
+  .application-table th,
+    .application-table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    .container h2 {
+        font-size: 18px;
+    }
+}
+

@@ -4,7 +4,7 @@
   flex-wrap: wrap;
   
 }
-/*sodebar*/
+/*sidebar*/
 .sidebar {
   width: 220px;
   background-color: #0077cc;
@@ -94,7 +94,7 @@
   font-size: 24px;
   font-weight: bold;
 }
-/*tables-comapany,jobseeker*/
+/*tables-comapany,jobseeker,jobs*/
 .content {
   flex: 1;
   padding: 20px;
@@ -160,3 +160,5 @@ th {
 
 .note.success { border-color: #28a745; }
 .note.message { border-color: #ffc107; }
+
+

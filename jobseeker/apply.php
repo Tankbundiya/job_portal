@@ -20,6 +20,7 @@ $sql = "SELECT a.id, j.job_title, j.location, c.company_name, a.applied_at
 $result = mysqli_query($conn, $sql);
 ?>
 
+<link rel="stylesheet" href="responsive.css">
 <link rel="stylesheet" href="jobseeker.css">
 
 <div class="dashboard-container">

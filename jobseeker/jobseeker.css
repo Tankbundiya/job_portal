@@ -227,7 +227,6 @@
 }
 
 /*apply job page*/
-/* Dashboard Layout */
 .container{
     flex: 1;
     flex-wrap: wrap;
@@ -236,7 +235,6 @@
     background: #f9f9f9;
 }
 
-/* Heading */
    .container h2 {
     flex-basis: 100%;
     font-size: 24px;    
@@ -244,7 +242,6 @@
     text-align: center;
 }
 
-/* Applications Table */
 .application-table {
     width: 100%;
     border-collapse: collapse;
@@ -283,37 +280,3 @@
     text-decoration: underline;
 }
 
-/* ✅ Responsive Table */
-@media (max-width: 768px) {
-    .application-table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-
-    .application-table th,
-    .application-table td {
-        font-size: 13px;
-        padding: 10px;
-    }
-
-    .container h2 {
-        font-size: 20px;
-    }
-}
-
-@media (max-width: 500px) {
-    .application-table th,
-    .application-table td {
-        font-size: 12px;
-        padding: 8px;
-    }
-
-    .container {
-        padding: 10px;
-    }
-
-    .container h2 {
-        font-size: 18px;
-    }
-}
