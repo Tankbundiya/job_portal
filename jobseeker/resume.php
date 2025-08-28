@@ -1,5 +1,5 @@
 <?php
-session_start();
+include '../session_check.php';
 include '../header.php';
 include '../db.php';
 

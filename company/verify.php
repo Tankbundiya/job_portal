@@ -1,5 +1,4 @@
 <?php
-session_start();
 include '../db.php';
 $company_id = $_SESSION['company_id'];
 

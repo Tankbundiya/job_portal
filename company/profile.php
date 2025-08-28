@@ -2,7 +2,6 @@
 include '../session_check.php';
 include '../db.php';
 include '../header.php';
-session_start();
 if (!isset($_SESSION['company_id'])) {
     echo "<script>alert('Please login first'); window.location.href = '../login.php';</script>";
     exit();

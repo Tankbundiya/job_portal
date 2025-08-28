@@ -1,5 +1,5 @@
 <?php
-session_start();
+include '../session_check.php';
 include '../db.php';
 
 // Agar login nahi hai to rok do

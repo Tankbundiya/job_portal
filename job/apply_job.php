@@ -1,7 +1,7 @@
 <?php
 include '../session_check.php';
 if (!isset($_SESSION['jobseeker_id'])) {
-    header("Location: login.php");
+    echo "<script>alert('Please login first'); window.location.href = '../login.php';</script>";
     exit();
 }
 include '../db.php';
