@@ -10,12 +10,13 @@ if (!isset($_SESSION['jobseeker_id'])) {
 
 $jobseeker_id = $_SESSION['jobseeker_id'];
 
-$sql = "SELECT a.id, j.job_title, j.location, c.company_name, a.applied_at
+$sql = "SELECT a.id, j.job_title, j.location, c.company_name, a.applied_at, a.status
         FROM applications a
         JOIN jobs j ON a.job_id = j.id
         JOIN companies c ON j.company_id = c.id
         WHERE a.jobseeker_id = $jobseeker_id
         ORDER BY a.applied_at DESC";
+
 
 $result = mysqli_query($conn, $sql);
 ?>
@@ -36,22 +37,30 @@ $result = mysqli_query($conn, $sql);
                 <th>Action</th>
             </tr>
             <?php
-            if (mysqli_num_rows($result) > 0) {
-                while ($row = mysqli_fetch_assoc($result)) {
-                    echo "<tr>
-                            <td>{$row['job_title']}</td>
-                            <td>{$row['company_name']}</td>
-                            <td>{$row['location']}</td>
-                            <td>{$row['applied_at']}</td>
+                if (mysqli_num_rows($result) > 0) {
+                    while ($row = mysqli_fetch_assoc($result)) {
+                        ?>
+                        <tr>
+                            <td><?php echo $row['job_title']; ?></td>
+                            <td><?php echo $row['company_name']; ?></td>
+                            <td><?php echo $row['location']; ?></td>
+                            <td><?php echo $row['applied_at']; ?></td>
                             <td>
-                                <a href='view_job.php?id={$row['id']}' class='btn edit'>Approved</a>
-                              </td>
-                        </tr>";
+                                <?php 
+                                if ($row['status'] == 'approved') {
+                                    echo "<span class='btn edit'>Approved</span>";
+                                } else {
+                                    echo "<span class='btn pending'>Pending</span>";
+                                }
+                                ?>
+                            </td>
+                        </tr>
+                        <?php
+                    }
+                } else {
+                    echo "<tr><td colspan='5'>No applications found</td></tr>";
                 }
-            } else {
-                echo "<tr><td colspan='5'>No applications found</td></tr>";
-            }
-            ?>
+                ?>
         </table>
     </div>
 </div>

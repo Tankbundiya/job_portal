@@ -39,7 +39,7 @@ if ($result->num_rows == 1) {
       <p><strong>Email:</strong> <?php echo $email; ?></p>
       <p><strong>Company Address:</strong> <?php echo $address; ?></p>
 
-      <a href="edit_company_profile.php" class="edit-button">Edit Profile</a>
+      <a href="edit_company_pro.php" class="edit-button">Edit Profile</a>
     </div>
   </main>
 </div>

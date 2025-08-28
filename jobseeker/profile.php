@@ -43,12 +43,7 @@ if ($result->num_rows == 1) {
       <p><strong>Gender:</strong> <?php echo $gender; ?></p>
       <p><strong>Birth Date:</strong> <?php echo $birthdate; ?></p>
       <p><strong>Age:</strong> <?php echo $age; ?></p>
-
-      <div class="profile-buttons">
-        <button class="btn edit">Edit</button>
-        <button class="btn save">Save</button>
-        <button class="btn delete">Delete</button>
-      </div>
+      <a href="edit_jobseeker_pro.php" class="edit-button">Edit Profile</a>
     </div>
   </main>
 </div>

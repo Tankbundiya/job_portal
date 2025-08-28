@@ -34,7 +34,6 @@
 .main-content {
   flex: 1;
   padding: 30px;
-  background-color: white;
   box-sizing: border-box;
 }
 
@@ -42,12 +41,11 @@
 .profile-section {
   max-width: 600px;
   margin: auto;
-  background-color: #fafafa;
+  background-color: white;
   padding: 25px;
-  border: 1px solid #ddd;
   border-radius: 10px;
   text-align: center;
-  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
 }
 
 .profile-section h3 {

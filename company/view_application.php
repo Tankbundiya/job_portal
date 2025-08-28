@@ -10,11 +10,20 @@ if (!isset($_SESSION['company_id'])) {
 
 $company_id = $_SESSION['company_id'];
 
-$query = mysqli_query($conn, "SELECT a.*, j.job_title 
+// ✅ Approve action handle same file ma
+if (isset($_GET['approve_id'])) {
+    $approve_id = intval($_GET['approve_id']);
+    mysqli_query($conn, "UPDATE applications SET status='approved' WHERE id=$approve_id AND company_id='$company_id'");
+    echo "<script>alert('Application Approved'); window.location.href='view_application.php';</script>";
+    exit();
+}
+
+$query = mysqli_query($conn, "SELECT a.*, j.job_title, a.status
                               FROM applications a 
                               JOIN jobs j ON a.job_id = j.id 
                               WHERE a.company_id='$company_id'
                               ORDER BY a.applied_at DESC");
+
 ?>
 
 <link rel="stylesheet" href="company.css">
@@ -32,6 +41,7 @@ $query = mysqli_query($conn, "SELECT a.*, j.job_title
                 <th>Email</th>
                 <th>Resume</th>
                 <th>Applied At</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -42,6 +52,13 @@ $query = mysqli_query($conn, "SELECT a.*, j.job_title
                 <td data-label="Email"><?php echo $row['email']; ?></td>
                 <td data-label="Resume"><a href="../uploads/<?php echo $row['resume']; ?>" target="_blank">View Resume</a></td>
                 <td data-label="Applied At"><?php echo $row['applied_at']; ?></td>
+                <td data-label="Action">
+                    <?php if ($row['status'] !== 'approved') { ?>
+                        <a href="view_application.php?approve_id=<?php echo $row['id']; ?>" class="btn">Approve</a>
+                    <?php } else { ?>
+                        <span class="approved">Approved</span>
+                    <?php } ?>
+                </td>
             </tr>
         <?php } ?>
         </tbody>

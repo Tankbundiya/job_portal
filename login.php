@@ -94,8 +94,13 @@ if (isset($_GET['timeout'])) {
     <label for="email">Email</label>
     <input type="email" id="email" name="email" placeholder="Enter Email address" required autofocus>
 
-    <label for="password">Password</label>
-    <input type="password" id="password" name="password" placeholder="Enter password" required>
+<div class="password-container">
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" placeholder="Enter password" required>
+          <i class="fas fa-eye" id="togglePassword" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;"></i>
+</div>
+
+<script src="password_validation.js"></script>
 
     <button type="submit">Sign In</button>
   </form>

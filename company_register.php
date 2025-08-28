@@ -17,7 +17,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 
-    // 🔍 Check if email already exists
     $check = $conn->query("SELECT * FROM companies WHERE email='$email'");
     if ($check->num_rows > 0) {
         $row = $check->fetch_assoc();
@@ -84,13 +83,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <input type="file" id="logo" name="logo" accept="image/*" required>
 
     <label for="password">Password</label>
-    <input type="password" id="password" name="password" required>
+    <div style="position:relative;">
+        <input type="password" id="password" name="password" required>
+        <i class="fas fa-eye" id="togglePassword" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;"></i>
+    </div>
+    <div id="passwordWarning" style="color:red; font-size:0.9em; margin-bottom:10px;"></div>
 
     <label for="confirm_password">Confirm Password</label>
-    <input type="password" id="confirm_password" name="confirm_password" required>
+    <div style="position:relative;">
+        <input type="password" id="confirm_password" name="confirm_password" required>
+        <i class="fas fa-eye" id="toggleConfirm" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;"></i>
+    </div>
+    <div id="confirmWarning" style="color:red; font-size:0.9em; margin-bottom:10px;"></div>
+
 
     <button type="submit">Register</button>
   </form>
+    <script src="password_validation.js"></script>
+
+    <p class="register-link">
+    you already have a account? 
+    <a href="login.php">sign in</a> 
+  </p>
 </div>
 
 <?php include('footer.php'); ?>
