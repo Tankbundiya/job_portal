@@ -31,10 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     mysqli_stmt_bind_param($stmt, 'isssssss', $company_id, $job_title, $location, $job_type, $qualification, $requirement, $experience, $description);
 
     if (mysqli_stmt_execute($stmt)) {
-        // ✅ Get the inserted job ID
         $job_id = mysqli_insert_id($conn);
 
-        // ✅ Insert into job_seekers_notifications table
         $message = "📢 New job posted: $job_title in $location";
         $noti_sql = "INSERT INTO job_seekers_notifications (job_id, message) VALUES (?, ?)";
         $noti_stmt = mysqli_prepare($conn, $noti_sql);

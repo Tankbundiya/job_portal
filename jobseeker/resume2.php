@@ -2,7 +2,6 @@
 include '../session_check.php';
 include '../db.php';
 
-// Agar login nahi hai to rok do
 if (!isset($_SESSION['jobseeker_id'])) {
     echo "<script>alert('Please login first'); window.location.href='../login.php';</script>";
     exit();
@@ -17,7 +16,6 @@ if (isset($_POST['save'])) {
     $skills = mysqli_real_escape_string($conn, $_POST['skills']);
     $projects = mysqli_real_escape_string($conn, $_POST['projects']);
 
-    // File upload handle
     $resume_file = "";
     if (isset($_FILES['resume_file']) && $_FILES['resume_file']['error'] == 0) {
         $target_dir = "../uploads/resumes/";
@@ -33,10 +31,8 @@ if (isset($_POST['save'])) {
         }
     }
 
-    // Check agar resume already exist hai (update karein)
     $check = mysqli_query($conn, "SELECT id FROM resumes WHERE jobseeker_id='$jobseeker_id'");
     if (mysqli_num_rows($check) > 0) {
-        // Update
         $sql = "UPDATE resumes SET 
                     name='$name', 
                     email='$email', 
@@ -51,7 +47,6 @@ if (isset($_POST['save'])) {
 
         $sql .= " WHERE jobseeker_id='$jobseeker_id'";
     } else {
-        // Insert
         $sql = "INSERT INTO resumes 
                     (jobseeker_id, name, email, education, experience, skills, projects, resume_file) 
                 VALUES 

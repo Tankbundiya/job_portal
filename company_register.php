@@ -35,7 +35,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
-    // ✅ If email not found then register new
     $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
     $logo_name = $_FILES['logo']['name'];

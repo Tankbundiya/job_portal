@@ -22,6 +22,7 @@ if (mysqli_num_rows($result) > 0) {
 
 <link rel="stylesheet" href="responsive.css">
 <link rel="stylesheet" href="jobseeker.css">
+<link rel="stylesheet" href="../sidebar.css">
 
 <div class="dashboard-container">
     <?php include 'sidebar.php'; ?>

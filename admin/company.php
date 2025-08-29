@@ -11,6 +11,8 @@ if (!isset($_SESSION['admin_id'])) {
 
 <link rel="stylesheet" href="admin.css">
 <link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="../sidebar.css">
+
 
 <div class="admin-container">
     <?php include 'sidebar.php'; ?>
@@ -40,11 +42,11 @@ if (!isset($_SESSION['admin_id'])) {
                     echo "<td>
                             <a href='verify_company.php?id={$row['id']}&status=" . ($row['verified'] ? '0' : '1') . "' class='btn " . ($row['verified'] ? 'unverify' : 'verify') . "'>" . ($row['verified'] ? 'Unverify' : 'Verify') . "</a>
                            
-                            <a href='action.php?id={$row['id']}&action=" . ($row['status'] == 'blocked' ? 'unblock' : 'block') . "' class='btn " . ($row['status'] == 'blocked' ? 'unblock' : 'block') . "' 
+                            <a href='company_action.php?id={$row['id']}&action=" . ($row['status'] == 'blocked' ? 'unblock' : 'block') . "' class='btn " . ($row['status'] == 'blocked' ? 'unblock' : 'block') . "' 
                                     onclick='return confirm(\"" . ($row['status'] == 'blocked' ? 'Unblock this job seeker?' : 'Block this job seeker?') . "\")'>
                                     " . ($row['status'] == 'blocked' ? 'Unblock' : 'Block') . "</a>                          
                           
-                            <a href='action.php?id={$row['id']}&action=delete' class='btn delete' onclick='return confirm(\"Delete this job seeker?\")'>Delete</a>
+                            <a href='company_action.php?id={$row['id']}&action=delete' class='btn delete' onclick='return confirm(\"Delete this job seeker?\")'>Delete</a>
                          
                             </td>";
                     echo "</tr>";

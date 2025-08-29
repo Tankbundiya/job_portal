@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function() {
     form.addEventListener('submit', function(e) {
         let valid = true;
 
-        // Password regex validation
+        // Password validation
         const pwdRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
         if (!pwdRegex.test(password.value)) {
             passwordWarning.textContent = '❌ Password must be at least 8 characters, include 1 uppercase, 1 number, and 1 special character.';

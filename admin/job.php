@@ -11,6 +11,7 @@ if (!isset($_SESSION['admin_id'])) {
 
 <link rel="stylesheet" href="admin.css">
 <link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="../sidebar.css">
 
 <div class="admin-container">
     <?php include 'sidebar.php'; ?>
@@ -44,7 +45,6 @@ if (!isset($_SESSION['admin_id'])) {
                         echo "<td>{$row['location']}</td>";
                         echo "<td>" . date('d-M-Y', strtotime($row['created_at'])) . "</td>";
                         echo "<td>
-                                <a href='view_job.php?id={$row['id']}' class='btn edit'>View</a>
                                 <a href='delete_job.php?id={$row['id']}' class='btn delete' onclick='return confirm(\"Delete this job?\")'>Delete</a>
                               </td>";
                         echo "</tr>";

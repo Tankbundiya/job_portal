@@ -1,7 +1,6 @@
 <?php
 include 'db.php';
 
-// Initialize error variables
 $password_error = "";
 $confirm_error = "";
 
@@ -20,7 +19,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 
-    // Email already exists check
     $checkEmail = "SELECT * FROM job_seekers WHERE email='$email'";
     $result = $conn->query($checkEmail);
 
@@ -32,7 +30,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
 
-    // Only insert if there are no password errors
     if (empty($password_error) && empty($confirm_error)) {
 
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);

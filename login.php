@@ -40,19 +40,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $validLogin = false;
 
         if ($loginType == "Admin") {
-            // Direct comparison for admin password (no hash)
             if ($password_input === $row['password']) {
                 $validLogin = true;
             }
         } else {
-            // Hashed password verification for Job Seekers and Companies
             if (password_verify($password_input, $row['password'])) {
                 $validLogin = true;
             }
         }
 
         if ($validLogin) {
-            // Store user ID in session and redirect
             if ($loginType == "Job Seekers") {
                 $_SESSION['jobseeker_id'] = $row['id'];
                 echo "<script>alert('✅ Login Successful!'); window.location.href = 'jobseeker/profile.php';</script>";
@@ -88,7 +85,7 @@ if (isset($_GET['timeout'])) {
     <select id="login" name="login" required>
       <option value="Job Seekers">Job Seeker</option>
       <option value="Company">Company</option>
-      <option value="Admin">Admin</option> <!-- ✅ Admin Option Added -->
+      <option value="Admin">Admin</option> 
     </select>
 
     <label for="email">Email</label>

@@ -10,7 +10,6 @@ if (!isset($_SESSION['company_id'])) {
 
 $company_id = $_SESSION['company_id'];
 
-// ✅ Approve action handle same file ma
 if (isset($_GET['approve_id'])) {
     $approve_id = intval($_GET['approve_id']);
     mysqli_query($conn, "UPDATE applications SET status='approved' WHERE id=$approve_id AND company_id='$company_id'");
@@ -28,6 +27,7 @@ $query = mysqli_query($conn, "SELECT a.*, j.job_title, a.status
 
 <link rel="stylesheet" href="company.css">
 <link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="../sidebar.css">
 
 <div class="main-container">
     <?php include 'sidebar.php'; ?>

@@ -19,7 +19,6 @@
       <span>Welcome to Job Portal</span>
     </div>
 
-<!-- =<h1>Welcome to Job Portal</h1> -->
 </header>
 
 <nav>

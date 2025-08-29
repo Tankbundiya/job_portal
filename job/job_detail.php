@@ -17,7 +17,6 @@ $query = "SELECT jobs.*, companies.company_name, companies.logo, companies.email
 
 $result = mysqli_query($conn, $query);
 
-// 🛠 Check for query errors before using $result
 if (!$result) {
     echo "<p>Query failed: " . mysqli_error($conn) . "</p>";
     include '../footer.php';

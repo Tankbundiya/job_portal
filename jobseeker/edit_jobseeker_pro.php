@@ -10,12 +10,10 @@ if (!isset($_SESSION['jobseeker_id'])) {
 
 $jobseeker_id = $_SESSION['jobseeker_id'];
 
-// Fetch current data
 $sql = "SELECT * FROM job_seekers WHERE id = $jobseeker_id";
 $result = $conn->query($sql);
 $row = $result->fetch_assoc();
 
-// Handle form submission
 if (isset($_POST['update_profile'])) {
     $full_name = $_POST['full_name'];
     $email = $_POST['email'];
@@ -23,7 +21,6 @@ if (isset($_POST['update_profile'])) {
     $gender = $_POST['gender'];
     $birthdate = $_POST['birthdate'];
 
-    // Profile photo upload
     if (isset($_FILES['profile_photo']) && $_FILES['profile_photo']['name'] != "") {
         $photo_name = time() . "_" . $_FILES['profile_photo']['name'];
         move_uploaded_file($_FILES['profile_photo']['tmp_name'], "../uploads/".$photo_name);
@@ -39,8 +36,7 @@ if (isset($_POST['update_profile'])) {
 
 <link rel="stylesheet" href="jobseeker.css">
 <link rel="stylesheet" href="responsive.css">
-<link rel="stylesheet" href="../edit.css">
-
+<link rel="stylesheet" href="../sidebar.css">
 
 <div class="dashboard-container">
  <?php include 'sidebar.php'; ?> 

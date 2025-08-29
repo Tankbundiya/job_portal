@@ -10,6 +10,7 @@ include '../db.php';
 
 <link rel="stylesheet" href="company.css">
 <link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="../sidebar.css">
 
 <div class="dashboard-container">
     <?php include 'sidebar.php'; ?>

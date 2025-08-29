@@ -10,22 +10,7 @@
 }
 
 @media (max-width: 768px) {
-  /* Collapse layout into single column */
-  .admin-container {
-    flex-direction: column;
-  }
-
-  /* Sidebar full-width and collapsible */
-  .sidebar {
-    width: 100%;
-    padding: 15px;
-    text-align: center;
-  }
-
-  .sidebar ul li {
-    justify-content: center;
-  }
-
+  
   /* Content full width */
   .main-content, .content {
     padding: 15px;
@@ -58,7 +43,6 @@
 }
 
 @media (max-width: 480px) {
-  /* For very small screens */
   .card h3 {
     font-size: 18px;
   }
@@ -99,7 +83,6 @@
     text-align: left;
   }
 
-  /* Assign column titles using nth-child */
   td:nth-child(1)::before { content: "Logo"; }
   td:nth-child(2)::before { content: "Company Name"; }
   td:nth-child(3)::before { content: "Email"; }

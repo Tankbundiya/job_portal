@@ -4,32 +4,6 @@
   flex-wrap: wrap;
 }
 
-/* Sidebar */
-.sidebar {
-  width: 220px;
-  background-color: #0077cc;
-  color: white;
-  padding: 20px;
-  box-sizing: border-box;
-}
-
-.sidebar h3 {
-  font-size: 22px;
-  margin-bottom: 20px;
-}
-
-.sidebar a {
-  display: block;
-  color: white;
-  text-decoration: none;
-  margin-bottom: 12px;
-  font-weight: bold;
-}
-
-.sidebar a:hover {
-  text-decoration: underline;
-}
-
 /* Main content */
 .main-content {
   flex: 1;
@@ -80,8 +54,6 @@
 .edit-button:hover {
   background-color: #005fa3;
 }
-
-/*....*/
 
 /* postjob*/
 .container {

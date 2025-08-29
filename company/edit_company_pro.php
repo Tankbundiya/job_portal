@@ -10,19 +10,16 @@ if (!isset($_SESSION['company_id'])) {
 
 $company_id = $_SESSION['company_id'];
 
-// Fetch current data
 $sql = "SELECT * FROM companies WHERE id = $company_id";
 $result = $conn->query($sql);
 $row = $result->fetch_assoc();
 
-// Handle form submission
 if (isset($_POST['update_profile'])) {
     $company_name = $_POST['company_name'];
     $hr_name = $_POST['hr_name'];
     $email = $_POST['email'];
     $address = $_POST['address'];
 
-    // Logo upload
     if (isset($_FILES['logo']) && $_FILES['logo']['name'] != "") {
         $logo_name = time() . "_" . $_FILES['logo']['name'];
         move_uploaded_file($_FILES['logo']['tmp_name'], "../uploads/".$logo_name);
@@ -38,8 +35,8 @@ if (isset($_POST['update_profile'])) {
 
 <link rel="stylesheet" href="company.css">
 <link rel="stylesheet" href="responsive.css">
-<link rel="stylesheet" href="../edit.css">
-
+<link rel="stylesheet" href="../comman.css">
+<link rel="stylesheet" href="../sidebar.css">
 
 <div class="dashboard-container">
  <?php include 'sidebar.php'; ?> 
