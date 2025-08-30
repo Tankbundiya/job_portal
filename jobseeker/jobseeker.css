@@ -61,21 +61,6 @@
   text-align: center;
 }
 
-.edit {
-  background-color: #78bff1;
-  color: black;
-}
-
-.save {
-  background-color: #28a745;
-  color: white;
-}
-
-.delete {
-  background-color: #dc3545;
-  color: white;
-}
-
 /*  Notification Page */
 .notification-content {
   flex-grow: 1;
@@ -175,7 +160,10 @@
   text-decoration: none;
   border-radius: 5px;
 }
-
+.save-btn {
+  background-color: #28a745;
+  color: white;
+}
 .edit-button:hover {
   background-color: #005fa3;
 }

@@ -9,7 +9,7 @@
   <div class="box">
     <h2>For Job Seekers</h2>
     <p>Create your profile and apply to top jobs easily.</p>
-    <a href="register.php" class="btn">Apply Now</a>
+    <a href="uploaded_resume.php" class="btn">Resumes</a>
   </div>
 
   <div class="box">

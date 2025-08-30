@@ -286,6 +286,57 @@ footer {
   text-align: center;
   padding: 15px;
 }
+/*upload resume*/
+.resume-list {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+.resume-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 100px;
+}
+
+.resume-table th, .resume-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+    font-size: 14px;
+}
+
+.resume-table th {
+    background: #0073e6;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.resume-table tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+.resume-table a {
+    color: #0073e6;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.resume-table a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .resume-table th, .resume-table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
 
 
 

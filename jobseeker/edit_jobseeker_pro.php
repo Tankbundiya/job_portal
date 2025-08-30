@@ -36,6 +36,7 @@ if (isset($_POST['update_profile'])) {
 
 <link rel="stylesheet" href="jobseeker.css">
 <link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="../comman.css">
 <link rel="stylesheet" href="../sidebar.css">
 
 <div class="dashboard-container">

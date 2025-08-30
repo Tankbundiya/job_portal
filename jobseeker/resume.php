@@ -79,7 +79,7 @@ if (mysqli_num_rows($result) > 0) {
 
             <div class="form-actions">
                 <button type="submit" name="save" class="btn save-btn">Save</button>
-                <button type="submit" name="download" class="btn download-btn">Download</button>
+                <button type="submit" name="upload" class="btn upload-btn">Upload</button>
             </div>
         </form>
     </div>

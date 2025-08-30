@@ -17,6 +17,8 @@ if (isset($_POST['save'])) {
     $projects = mysqli_real_escape_string($conn, $_POST['projects']);
 
     $resume_file = "";
+    $upload_message = ""; 
+
     if (isset($_FILES['resume_file']) && $_FILES['resume_file']['error'] == 0) {
         $target_dir = "../uploads/resumes/";
         if (!is_dir($target_dir)) {
@@ -25,7 +27,9 @@ if (isset($_POST['save'])) {
         $resume_file = time() . "_" . basename($_FILES["resume_file"]["name"]);
         $target_file = $target_dir . $resume_file;
 
-        if (!move_uploaded_file($_FILES["resume_file"]["tmp_name"], $target_file)) {
+        if (move_uploaded_file($_FILES["resume_file"]["tmp_name"], $target_file)) {
+            $upload_message = "Resume uploaded successfully!"; 
+        } else {
             echo "<script>alert('File upload failed!');</script>";
             $resume_file = "";
         }
@@ -54,7 +58,11 @@ if (isset($_POST['save'])) {
     }
 
     if (mysqli_query($conn, $sql)) {
-        echo "<script>alert('Resume saved successfully!'); window.location.href='resume.php';</script>";
+        if ($upload_message != "") {
+            echo "<script>alert('$upload_message'); window.location.href='resume.php';</script>";
+        } else {
+            echo "<script>alert('Resume details saved successfully!'); window.location.href='resume.php';</script>";
+        }
     } else {
         echo "Error: " . mysqli_error($conn);
     }
