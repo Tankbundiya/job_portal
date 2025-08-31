@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         echo "<script>
             alert('✅ Job posted successfully!');
-            window.location.href = '../view_job.php';
+            window.location.href = '../job/view_job.php';
         </script>";
     } else {
         die("❌ Execute failed: " . mysqli_stmt_error($stmt));

@@ -35,7 +35,7 @@ if (!isset($_SESSION['admin_id'])) {
                 $result = mysqli_query($conn, $sql);
                 while ($row = mysqli_fetch_assoc($result)) {
                     echo "<tr>";
-                    echo "<td><img src='../uploads/{$row['logo']}' width='60'></td>";
+                    echo "<td><img src='../uploads/logo/{$row['logo']}' width='60'></td>";
                     echo "<td>{$row['company_name']}</td>";
                     echo "<td>{$row['email']}</td>";
                     echo "<td>" . ($row['verified'] ? 'Verified' : 'Not Verified') . "</td>";

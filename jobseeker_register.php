@@ -36,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $photo_name = $_FILES['profile_photo']['name'];
         $photo_tmp = $_FILES['profile_photo']['tmp_name'];
-        move_uploaded_file($photo_tmp, "uploads/" . $photo_name);
+        move_uploaded_file($photo_tmp, "uploads/profile_pic/" . $photo_name);
 
         $sql = "INSERT INTO job_seekers (full_name, email, mobile, password, gender, birthdate, age, profile_photo, status) 
                 VALUES ('$name', '$email', '$mobile', '$hashed_password', '$gender', '$birthdate', '$age', '$photo_name','active')";

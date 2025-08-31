@@ -33,7 +33,7 @@ if ($result->num_rows == 1) {
   <main class="main-content">
     <div class="profile-section">
       <h3>Company Profile</h3>
-      <img src="../uploads/<?php echo $logo; ?>" alt="Company Logo" class="company-logo">
+      <img src="../uploads/logo/<?php echo $logo; ?>" alt="Company Logo" class="company-logo">
 
       <p><strong>Company Name:</strong> <?php echo $company_name; ?></p>
       <p><strong>Recruiter Name:</strong> <?php echo $recruiter_name; ?></p>

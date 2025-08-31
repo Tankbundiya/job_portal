@@ -39,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $logo_name = $_FILES['logo']['name'];
     $logo_tmp = $_FILES['logo']['tmp_name'];
-    move_uploaded_file($logo_tmp, "uploads/" . $logo_name);
+    move_uploaded_file($logo_tmp, "uploads/logo/" . $logo_name);
 
     $sql = "INSERT INTO companies (company_name, hr_name, email, address, logo, password, status) 
             VALUES ('$company_name', '$hr_name', '$email', '$address', '$logo_name', '$hashed_password','active')";

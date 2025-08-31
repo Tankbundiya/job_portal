@@ -23,7 +23,7 @@ if (isset($_POST['update_profile'])) {
 
     if (isset($_FILES['profile_photo']) && $_FILES['profile_photo']['name'] != "") {
         $photo_name = time() . "_" . $_FILES['profile_photo']['name'];
-        move_uploaded_file($_FILES['profile_photo']['tmp_name'], "../uploads/".$photo_name);
+        move_uploaded_file($_FILES['profile_photo']['tmp_name'], "../uploads/profile_pic".$photo_name);
     } else {
         $photo_name = $row['profile_photo'];
     }

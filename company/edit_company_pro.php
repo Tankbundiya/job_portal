@@ -22,7 +22,7 @@ if (isset($_POST['update_profile'])) {
 
     if (isset($_FILES['logo']) && $_FILES['logo']['name'] != "") {
         $logo_name = time() . "_" . $_FILES['logo']['name'];
-        move_uploaded_file($_FILES['logo']['tmp_name'], "../uploads/".$logo_name);
+        move_uploaded_file($_FILES['logo']['tmp_name'], "../uploads/logo/".$logo_name);
     } else {
         $logo_name = $row['logo'];
     }
@@ -57,7 +57,7 @@ if (isset($_POST['update_profile'])) {
 
         <label>Logo</label>
         <input type="file" name="logo">
-        <img src="../uploads/<?php echo $row['logo']; ?>" alt="Logo" class="profile-pic-small">
+        <img src="../uploads/logo/<?php echo $row['logo']; ?>" alt="Logo" class="profile-pic-small">
 
         <button type="submit" name="update_profile" class="edit-button">Update Profile</button>
     </form>
