@@ -286,58 +286,81 @@ footer {
   text-align: center;
   padding: 15px;
 }
-/*upload resume*/
-.resume-list {
-    margin-top: 20px;
-    overflow-x: auto;
+/* Resume Cards */
+.content h2{
+  text-align: center;
+  margin: 20px;
 }
-
-.resume-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: #fff;
-    box-shadow: 0 0 8px rgba(0,0,0,0.1);
-    border-radius: 10px;
-    overflow: hidden;
+.resume-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
     margin-bottom: 100px;
 }
 
-.resume-table th, .resume-table td {
-    padding: 12px;
-    border: 1px solid #ddd;
-    text-align: left;
+.resume-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.resume-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.resume-card h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #0073e6;
+    word-wrap: break-word;
+}
+
+.resume-card p {
+    margin: 6px 0;
     font-size: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
 }
 
-.resume-table th {
-    background: #0073e6;
-    color: #fff;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+.resume-card strong {
+    color: #333;
 }
 
-.resume-table tr:nth-child(even) {
-    background: #f9f9f9;
-}
-
-.resume-table a {
+.resume-card a {
+    display: inline-block;
+    margin-top: 10px;
     color: #0073e6;
     text-decoration: none;
     font-weight: 500;
+    word-break: break-word;
 }
 
-.resume-table a:hover {
+.resume-card a:hover {
     text-decoration: underline;
 }
 
-/* Responsive */
+/* Responsive Tweaks */
 @media (max-width: 768px) {
-    .resume-table th, .resume-table td {
-        font-size: 12px;
-        padding: 8px;
+    .resume-card {
+        padding: 15px;
+    }
+    .resume-card h3 {
+        font-size: 16px;
+    }
+    .resume-card p {
+        font-size: 13px;
     }
 }
 
-
-
-
+@media (max-width: 480px) {
+    .resume-cards {
+        grid-template-columns: 1fr;
+    }
+}

@@ -7,8 +7,10 @@ if (!isset($_SESSION['jobseeker_id'])) {
     exit();
 }
 
-if (isset($_POST['save'])) {
-    $jobseeker_id = $_SESSION['jobseeker_id'];
+$jobseeker_id = $_SESSION['jobseeker_id'];
+
+if (isset($_POST['update']) || isset($_POST['upload'])) {
+
     $name = mysqli_real_escape_string($conn, $_POST['name']);
     $email = mysqli_real_escape_string($conn, $_POST['email']);
     $education = mysqli_real_escape_string($conn, $_POST['education']);
@@ -17,8 +19,9 @@ if (isset($_POST['save'])) {
     $projects = mysqli_real_escape_string($conn, $_POST['projects']);
 
     $resume_file = "";
-    $upload_message = ""; 
+    $file_uploaded = false;
 
+    // File upload only if file selected
     if (isset($_FILES['resume_file']) && $_FILES['resume_file']['error'] == 0) {
         $target_dir = "../uploads/resumes/";
         if (!is_dir($target_dir)) {
@@ -28,40 +31,45 @@ if (isset($_POST['save'])) {
         $target_file = $target_dir . $resume_file;
 
         if (move_uploaded_file($_FILES["resume_file"]["tmp_name"], $target_file)) {
-            $upload_message = "Resume uploaded successfully!"; 
-        } else {
-            echo "<script>alert('File upload failed!');</script>";
-            $resume_file = "";
+            $file_uploaded = true;
         }
     }
 
-    $check = mysqli_query($conn, "SELECT id FROM resumes WHERE jobseeker_id='$jobseeker_id'");
-    if (mysqli_num_rows($check) > 0) {
-        $sql = "UPDATE resumes SET 
-                    name='$name', 
-                    email='$email', 
-                    education='$education', 
-                    experience='$experience', 
-                    skills='$skills', 
-                    projects='$projects'";
-
-        if ($resume_file != "") {
-            $sql .= ", resume_file='$resume_file'";
-        }
-
-        $sql .= " WHERE jobseeker_id='$jobseeker_id'";
+    // ✅ Use INSERT ... ON DUPLICATE KEY UPDATE
+    if ($file_uploaded) {
+        $sql = "INSERT INTO resumes (jobseeker_id, name, email, education, experience, skills, projects, resume_file, created_at, updated_at)
+                VALUES ('$jobseeker_id', '$name', '$email', '$education', '$experience', '$skills', '$projects', '$resume_file', NOW(), NOW())
+                ON DUPLICATE KEY UPDATE 
+                    name='$name',
+                    email='$email',
+                    education='$education',
+                    experience='$experience',
+                    skills='$skills',
+                    projects='$projects',
+                    resume_file='$resume_file',
+                    updated_at=NOW()";
     } else {
-        $sql = "INSERT INTO resumes 
-                    (jobseeker_id, name, email, education, experience, skills, projects, resume_file) 
-                VALUES 
-                    ('$jobseeker_id', '$name', '$email', '$education', '$experience', '$skills', '$projects', '$resume_file')";
+        $sql = "INSERT INTO resumes (jobseeker_id, name, email, education, experience, skills, projects, created_at, updated_at)
+                VALUES ('$jobseeker_id', '$name', '$email', '$education', '$experience', '$skills', '$projects', NOW(), NOW())
+                ON DUPLICATE KEY UPDATE 
+                    name='$name',
+                    email='$email',
+                    education='$education',
+                    experience='$experience',
+                    skills='$skills',
+                    projects='$projects',
+                    updated_at=NOW()";
     }
 
     if (mysqli_query($conn, $sql)) {
-        if ($upload_message != "") {
-            echo "<script>alert('$upload_message'); window.location.href='resume.php';</script>";
-        } else {
-            echo "<script>alert('Resume details saved successfully!'); window.location.href='resume.php';</script>";
+        if (isset($_POST['update'])) {
+            echo "<script>alert('Resume updated successfully!'); window.location.href='resume.php';</script>";
+        } elseif (isset($_POST['upload'])) {
+            if ($file_uploaded) {
+                echo "<script>alert('Resume file uploaded successfully!'); window.location.href='resume.php';</script>";
+            } else {
+                echo "<script>alert('Details updated successfully! (No new file uploaded)'); window.location.href='resume.php';</script>";
+            }
         }
     } else {
         echo "Error: " . mysqli_error($conn);

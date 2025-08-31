@@ -6,7 +6,8 @@ include 'header.php';
 $sql = "SELECT r.*, j.full_name AS jobseeker_name, j.email AS jobseeker_email
         FROM resumes r
         JOIN job_seekers j ON r.jobseeker_id = j.id
-        ORDER BY r.id DESC";
+        ORDER BY r.updated_at DESC";
+
 
 $result = mysqli_query($conn, $sql);
 
@@ -20,40 +21,23 @@ if (!$result) {
     <div class="content">
         <h2>All Uploaded Resumes</h2>
 
-        <div class="resume-list">
+        <div class="resume-cards">
             <?php if (mysqli_num_rows($result) > 0): ?>
-                <table class="resume-table" border="1" cellpadding="8" cellspacing="0">
-                    <thead>
-                        <tr>
-                            <th>Jobseeker</th>
-                            <th>Email</th>
-                            <th>Education</th>
-                            <th>Experience</th>
-                            <th>Skills</th>
-                            <th>Projects</th>
-                            <th>Resume File</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php while ($row = mysqli_fetch_assoc($result)): ?>
-                            <tr>
-                                <td><?php echo htmlspecialchars($row['jobseeker_name']); ?></td>
-                                <td><?php echo htmlspecialchars($row['jobseeker_email']); ?></td>
-                                <td><?php echo nl2br(htmlspecialchars($row['education'])); ?></td>
-                                <td><?php echo nl2br(htmlspecialchars($row['experience'])); ?></td>
-                                <td><?php echo htmlspecialchars($row['skills']); ?></td>
-                                <td><?php echo nl2br(htmlspecialchars($row['projects'])); ?></td>
-                                <td>
-                                    <?php if (!empty($row['resume_file'])): ?>
-                                        <a href="uploads/resumes/<?php echo $row['resume_file']; ?>" target="_blank">📄 View Resume</a>
-                                    <?php else: ?>
-                                        No file
-                                    <?php endif; ?>
-                                </td>
-                            </tr>
-                        <?php endwhile; ?>
-                    </tbody>
-                </table>
+                <?php while ($row = mysqli_fetch_assoc($result)): ?>
+                    <div class="resume-card">
+                        <h3><?php echo htmlspecialchars($row['jobseeker_name']); ?></h3>
+                        <p><strong>Email:</strong> <?php echo htmlspecialchars($row['jobseeker_email']); ?></p>
+                        <p><strong>Education:</strong><?php echo nl2br(htmlspecialchars($row['education'])); ?></p>
+                        <p><strong>Experience:</strong><?php echo nl2br(htmlspecialchars($row['experience'])); ?></p>
+                        <p><strong>Skills:</strong> <?php echo htmlspecialchars($row['skills']); ?></p>
+                        <p><strong>Projects:</strong><br><?php echo nl2br(htmlspecialchars($row['projects'])); ?></p>
+                        <?php if (!empty($row['resume_file'])): ?>
+                            <a href="uploads/resumes/<?php echo $row['resume_file']; ?>" target="_blank">📄 View Resume</a>
+                        <?php else: ?>
+                            <p><em>No file uploaded</em></p>
+                        <?php endif; ?>
+                    </div>
+                <?php endwhile; ?>
             <?php else: ?>
                 <p>No resumes uploaded yet.</p>
             <?php endif; ?>
