@@ -5,7 +5,7 @@ include '../header.php';
 $result = mysqli_query($conn, "SELECT * FROM jobs ORDER BY id DESC");
 ?>
 
-<link rel="stylesheet" href="style2.css">
+<link rel="stylesheet" href="job.css">
 
 <div class="view-job-container">
     <h2 class="view-job-heading">Find Your Dream Job....</h2>

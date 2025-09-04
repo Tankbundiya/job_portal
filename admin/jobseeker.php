@@ -10,7 +10,7 @@ if (!isset($_SESSION['admin_id'])) {
 
 <link rel="stylesheet" href="admin.css">
 <link rel="stylesheet" href="responsive.css">
-<link rel="stylesheet" href="../sidebar.css">
+<link rel="stylesheet" href="../css/sidebar.css">
 
 <div class="admin-container">
     <?php include 'sidebar.php'; ?>
@@ -32,7 +32,7 @@ if (!isset($_SESSION['admin_id'])) {
                 $result = mysqli_query($conn, $sql);
                 while ($row = mysqli_fetch_assoc($result)) {
                     echo "<tr>";
-                    echo "<td><img src='../uploads/{$row['profile_photo']}' width='60'></td>";
+                    echo "<td><img src='../uploads/profile_pic/{$row['profile_photo']}' width='60'></td>";
                     echo "<td>{$row['full_name']}</td>";
                     echo "<td>{$row['email']}</td>";
                      echo "<td>

@@ -2,6 +2,18 @@
  include 'session_check.php';
  include 'db.php';
 
+
+// if (isset($_SESSION['jobseeker_id'])) {
+//     header("Location: jobseeker/profile.php");
+//     exit();
+// } elseif (isset($_SESSION['company_id'])) {
+//     header("Location: company/profile.php");
+//     exit();
+// } elseif (isset($_SESSION['admin_id'])) {
+//     header("Location: admin/dashboard.php");
+//     exit();
+// }
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'];
     $password_input = $_POST['password'];
@@ -75,7 +87,7 @@ if (isset($_GET['timeout'])) {
     echo "<script>alert('Please login again.');</script>";
 }
 ?>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
 
 <div class="login-container">
   <h2>Login Page</h2>

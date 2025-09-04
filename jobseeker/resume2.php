@@ -37,29 +37,25 @@ if (isset($_POST['update']) || isset($_POST['upload'])) {
 
     // ✅ Use INSERT ... ON DUPLICATE KEY UPDATE
     if ($file_uploaded) {
-        $sql = "INSERT INTO resumes (jobseeker_id, name, email, education, experience, skills, projects, resume_file, created_at, updated_at)
-                VALUES ('$jobseeker_id', '$name', '$email', '$education', '$experience', '$skills', '$projects', '$resume_file', NOW(), NOW())
-                ON DUPLICATE KEY UPDATE 
-                    name='$name',
-                    email='$email',
-                    education='$education',
-                    experience='$experience',
-                    skills='$skills',
-                    projects='$projects',
-                    resume_file='$resume_file',
-                    updated_at=NOW()";
-    } else {
-        $sql = "INSERT INTO resumes (jobseeker_id, name, email, education, experience, skills, projects, created_at, updated_at)
-                VALUES ('$jobseeker_id', '$name', '$email', '$education', '$experience', '$skills', '$projects', NOW(), NOW())
-                ON DUPLICATE KEY UPDATE 
-                    name='$name',
-                    email='$email',
-                    education='$education',
-                    experience='$experience',
-                    skills='$skills',
-                    projects='$projects',
-                    updated_at=NOW()";
-    }
+    $sql = "INSERT INTO resumes (jobseeker_id, name, email, education, experience, skills, projects, resume_file, created_at, updated_at)
+            VALUES ('$jobseeker_id', '$name', '$email', '$education', '$experience', '$skills', '$projects', '$resume_file', NOW(), NOW())
+            ON DUPLICATE KEY UPDATE 
+                education='$education',
+                experience='$experience',
+                skills='$skills',
+                projects='$projects',
+                resume_file='$resume_file',
+                updated_at=NOW()";
+} else {
+    $sql = "INSERT INTO resumes (jobseeker_id, name, email, education, experience, skills, projects, created_at, updated_at)
+            VALUES ('$jobseeker_id', '$name', '$email', '$education', '$experience', '$skills', '$projects', NOW(), NOW())
+            ON DUPLICATE KEY UPDATE 
+                education='$education',
+                experience='$experience',
+                skills='$skills',
+                projects='$projects',
+                updated_at=NOW()";
+}
 
     if (mysqli_query($conn, $sql)) {
         if (isset($_POST['update'])) {

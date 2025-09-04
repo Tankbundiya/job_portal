@@ -32,12 +32,12 @@ if (mysqli_num_rows($result) == 1) {
 }
 ?>
 
-<link rel="stylesheet" href="style2.css">
+<link rel="stylesheet" href="job.css">
 
 <div class="job-detail-container">
     <div class="company-info">
         <?php if (!empty($job['logo'])): ?>
-            <img src="../uploads/<?= htmlspecialchars($job['logo']) ?>" alt="Company Logo" class="company-logo">
+            <img src="../uploads/logo/<?= htmlspecialchars($job['logo']) ?>" alt="Company Logo" class="company-logo">
         <?php endif; ?>
         <h3 class="company-name"><?= htmlspecialchars($job['company_name']) ?></h3>
         <p class="company-address"><strong> <?= htmlspecialchars($job['email']) ?></strong></p>

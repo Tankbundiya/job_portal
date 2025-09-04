@@ -11,7 +11,7 @@ if (!isset($_SESSION['admin_id'])) {
 
 <link rel="stylesheet" href="admin.css">
 <link rel="stylesheet" href="responsive.css">
-<link rel="stylesheet" href="../sidebar.css">
+<link rel="stylesheet" href="../css/sidebar.css">
 
 <div class="admin-container">
     <?php include 'sidebar.php'; ?>

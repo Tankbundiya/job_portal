@@ -30,7 +30,7 @@ if ($result->num_rows == 1) {
 
 <link rel="stylesheet" href="jobseeker.css">
 <link rel="stylesheet" href="responsive.css">
-<link rel="stylesheet" href="../sidebar.css">
+<link rel="stylesheet" href="../css/sidebar.css">
 
 
 <div class="dashboard-container">
@@ -38,7 +38,7 @@ if ($result->num_rows == 1) {
   <main class="profile-content">
     <div class="profile-box">
       <h3>My Profile</h3>
-      <img src="../uploads/<?php echo $profile_photo; ?>" alt="Profile" class="profile-pic">
+      <img src="../uploads/profile_pic/<?php echo $profile_photo; ?>" alt="Profile" class="profile-pic">
       <p><strong>Full Name:</strong> <?php echo $full_name; ?></p>
       <p><strong>Email:</strong> <?php echo $email; ?></p>
       <p><strong>mobile_no:</strong> <?php echo $mobile; ?></p>

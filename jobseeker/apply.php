@@ -23,7 +23,7 @@ $result = mysqli_query($conn, $sql);
 
 <link rel="stylesheet" href="responsive.css">
 <link rel="stylesheet" href="jobseeker.css">
-<link rel="stylesheet" href="../sidebar.css">
+<link rel="stylesheet" href="../css/sidebar.css">
 
 <div class="dashboard-container">
      <?php include 'sidebar.php' ?> 

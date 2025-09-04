@@ -25,7 +25,7 @@ if (mysqli_num_rows($result) == 1) {
 }
 ?>
 
-<link rel="stylesheet" href="style2.css">
+<link rel="stylesheet" href="job.css">
 
 <div class="job-detail-container">
     <h2>Apply for: <?= htmlspecialchars($job['job_title']) ?></h2>

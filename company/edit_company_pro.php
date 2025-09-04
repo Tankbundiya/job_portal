@@ -35,8 +35,8 @@ if (isset($_POST['update_profile'])) {
 
 <link rel="stylesheet" href="company.css">
 <link rel="stylesheet" href="responsive.css">
-<link rel="stylesheet" href="../comman.css">
-<link rel="stylesheet" href="../sidebar.css">
+<link rel="stylesheet" href="../css/comman.css">
+<link rel="stylesheet" href="../css/sidebar.css">
 
 <div class="dashboard-container">
  <?php include 'sidebar.php'; ?> 

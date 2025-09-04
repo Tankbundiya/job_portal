@@ -22,7 +22,7 @@ if (mysqli_num_rows($result) > 0) {
 
 <link rel="stylesheet" href="responsive.css">
 <link rel="stylesheet" href="jobseeker.css">
-<link rel="stylesheet" href="../sidebar.css">
+<link rel="stylesheet" href="../css/sidebar.css">
 
 <div class="dashboard-container">
     <?php include 'sidebar.php'; ?>
@@ -33,24 +33,25 @@ if (mysqli_num_rows($result) > 0) {
         <form action="resume2.php" method="post" enctype="multipart/form-data" class="resume-form">
             <div class="form-group">
                 <label>Name</label>
-                <input type="text" name="name" required
-                    value="<?php echo $resumeData ? htmlspecialchars($resumeData['name']) : ''; ?>">
+                <input type="text" name="name" <?php echo ($resumeData && isset($resumeData['name'])) ? 'readonly' : 'required'; ?> value="<?php echo $resumeData ? htmlspecialchars($resumeData['name']) : ''; ?>">
             </div>
 
             <div class="form-group">
                 <label>E-Mail</label>
-                <input type="email" name="email" required
-                    value="<?php echo $resumeData ? htmlspecialchars($resumeData['email']) : ''; ?>">
+                <input type="email" name="email" <?php echo ($resumeData && isset($resumeData['email'])) ? 'readonly' : 'required'; ?> value="<?php echo $resumeData ? htmlspecialchars($resumeData['email']) : ''; ?>">
             </div>
+
 
             <div class="form-group">
                 <label>Education</label>
-                <textarea name="education" required><?php echo $resumeData ? htmlspecialchars($resumeData['education']) : ''; ?></textarea>
+                <textarea name="education"
+                    required><?php echo $resumeData ? htmlspecialchars($resumeData['education']) : ''; ?></textarea>
             </div>
 
             <div class="form-group">
                 <label>Work Experience</label>
-                <textarea name="experience" required><?php echo $resumeData ? htmlspecialchars($resumeData['experience']) : ''; ?></textarea>
+                <textarea name="experience"
+                    required><?php echo $resumeData ? htmlspecialchars($resumeData['experience']) : ''; ?></textarea>
             </div>
 
             <div class="form-group">
@@ -61,17 +62,18 @@ if (mysqli_num_rows($result) > 0) {
 
             <div class="form-group">
                 <label>Project Details</label>
-                <textarea name="projects" required><?php echo $resumeData ? htmlspecialchars($resumeData['projects']) : ''; ?></textarea>
+                <textarea name="projects"
+                    required><?php echo $resumeData ? htmlspecialchars($resumeData['projects']) : ''; ?></textarea>
             </div>
 
-           <div class="form-group">
+            <div class="form-group">
                 <label>Upload Document</label>
                 <input type="file" name="resume_file" accept="application/pdf">
                 <?php if ($resumeData && $resumeData['resume_file']) { ?>
-                    <p>📂 Current File: 
-                    <a href="../uploads/resumes/<?php echo $resumeData['resume_file']; ?>" target="_blank">
-                        View
-                    </a>
+                    <p>📂 Current File:
+                        <a href="../uploads/resumes/<?php echo $resumeData['resume_file']; ?>" target="_blank">
+                            View
+                        </a>
                     </p>
                 <?php } ?>
             </div>

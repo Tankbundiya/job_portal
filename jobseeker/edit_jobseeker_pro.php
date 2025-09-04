@@ -23,7 +23,7 @@ if (isset($_POST['update_profile'])) {
 
     if (isset($_FILES['profile_photo']) && $_FILES['profile_photo']['name'] != "") {
         $photo_name = time() . "_" . $_FILES['profile_photo']['name'];
-        move_uploaded_file($_FILES['profile_photo']['tmp_name'], "../uploads/profile_pic".$photo_name);
+        move_uploaded_file($_FILES['profile_photo']['tmp_name'], "../uploads/profile_pic/".$photo_name);
     } else {
         $photo_name = $row['profile_photo'];
     }
@@ -36,8 +36,8 @@ if (isset($_POST['update_profile'])) {
 
 <link rel="stylesheet" href="jobseeker.css">
 <link rel="stylesheet" href="responsive.css">
-<link rel="stylesheet" href="../comman.css">
-<link rel="stylesheet" href="../sidebar.css">
+<link rel="stylesheet" href="../css/comman.css">
+<link rel="stylesheet" href="../css/sidebar.css">
 
 <div class="dashboard-container">
  <?php include 'sidebar.php'; ?> 
@@ -65,7 +65,7 @@ if (isset($_POST['update_profile'])) {
 
         <label>Profile Photo</label>
         <input type="file" name="profile_photo">
-        <img src="../uploads/<?php echo $row['profile_photo']; ?>" alt="Profile" class="profile-pic-small">
+        <img src="../uploads/profile_pic/<?php echo $row['profile_photo']; ?>" alt="Profile" class="profile-pic-small">
 
         <button type="submit" name="update_profile" class="edit-button">Update Profile</button>
     </form>

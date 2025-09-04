@@ -11,7 +11,7 @@ include '../header.php';
 
 <link rel="stylesheet" href="company.css">
 <link rel="stylesheet" href="responsive.css">
-<link rel="stylesheet" href="../sidebar.css">
+<link rel="stylesheet" href="../css/sidebar.css">
 
 <div class="container">
     <?php include 'sidebar.php'; ?>
