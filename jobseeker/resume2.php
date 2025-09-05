@@ -36,27 +36,18 @@ if (isset($_POST['update']) || isset($_POST['upload'])) {
     }
 
     // ✅ Use INSERT ... ON DUPLICATE KEY UPDATE
-    if ($file_uploaded) {
     $sql = "INSERT INTO resumes (jobseeker_id, name, email, education, experience, skills, projects, resume_file, created_at, updated_at)
-            VALUES ('$jobseeker_id', '$name', '$email', '$education', '$experience', '$skills', '$projects', '$resume_file', NOW(), NOW())
-            ON DUPLICATE KEY UPDATE 
-                education='$education',
-                experience='$experience',
-                skills='$skills',
-                projects='$projects',
-                resume_file='$resume_file',
-                updated_at=NOW()";
-} else {
-    $sql = "INSERT INTO resumes (jobseeker_id, name, email, education, experience, skills, projects, created_at, updated_at)
-            VALUES ('$jobseeker_id', '$name', '$email', '$education', '$experience', '$skills', '$projects', NOW(), NOW())
-            ON DUPLICATE KEY UPDATE 
-                education='$education',
-                experience='$experience',
-                skills='$skills',
-                projects='$projects',
-                updated_at=NOW()";
-}
+        VALUES ('$jobseeker_id', '$name', '$email', '$education', '$experience', '$skills', '$projects', " . 
+        ($file_uploaded ? "'$resume_file'" : "resume_file") . ", NOW(), NOW())
+        ON DUPLICATE KEY UPDATE 
+            education='$education',
+            experience='$experience',
+            skills='$skills',
+            projects='$projects'," .
+            ($file_uploaded ? "resume_file='$resume_file'," : "") . "
+            updated_at=NOW()";
 
+            
     if (mysqli_query($conn, $sql)) {
         if (isset($_POST['update'])) {
             echo "<script>alert('Resume updated successfully!'); window.location.href='resume.php';</script>";
@@ -71,4 +62,25 @@ if (isset($_POST['update']) || isset($_POST['upload'])) {
         echo "Error: " . mysqli_error($conn);
     }
 }
+
+# ----------------- DELETE LOGIC -----------------
+if (isset($_POST['delete'])) {
+    // fetch resume file
+    $result = mysqli_query($conn, "SELECT resume_file FROM resumes WHERE jobseeker_id='$jobseeker_id'");
+    $row = mysqli_fetch_assoc($result);
+
+    if ($row && !empty($row['resume_file'])) {
+        $file_path = "../uploads/resumes/" . $row['resume_file'];
+        if (file_exists($file_path)) {
+            unlink($file_path); // delete actual file
+        }
+    }
+
+    // delete record from DB
+    mysqli_query($conn, "DELETE FROM resumes WHERE jobseeker_id='$jobseeker_id'");
+
+    echo "<script>alert('Resume deleted successfully!'); window.location.href='resume.php';</script>";
+    exit();
+}
+
 ?>

@@ -81,6 +81,8 @@ if (mysqli_num_rows($result) > 0) {
             <div class="form-actions">
                 <button type="submit" name="update" class="btn update-btn">Update</button>
                 <button type="submit" name="upload" class="btn upload-btn">Upload</button>
+                <button type="submit" name="delete" class="btn delete-btn">Delete</button>
+
             </div>
         </form>
     </div>

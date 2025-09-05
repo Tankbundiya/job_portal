@@ -90,3 +90,22 @@
         margin: 20px;
     }
 }
+
+/* resume cards */
+@media (max-width: 768px) {
+    .resume-card {
+        padding: 15px;
+    }
+    .resume-card h3 {
+        font-size: 16px;
+    }
+    .resume-card p {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .resume-cards {
+        grid-template-columns: 1fr;
+    }
+}
