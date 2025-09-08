@@ -30,7 +30,7 @@ if (mysqli_num_rows($result) > 0) {
     <div class="content">
         <h2 class="page-title">My Resume</h2>
 
-        <form action="resume2.php" method="post" enctype="multipart/form-data" class="resume-form">
+        <form action="resume2.php" method="post" enctype="multipart/form-data" class="resume-form" autocomplete="off">
             <div class="form-group">
                 <label>Name</label>
                 <input type="text" name="name" <?php echo ($resumeData && isset($resumeData['name'])) ? 'readonly' : 'required'; ?> value="<?php echo $resumeData ? htmlspecialchars($resumeData['name']) : ''; ?>">

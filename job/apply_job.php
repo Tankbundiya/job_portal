@@ -30,7 +30,7 @@ if (mysqli_num_rows($result) == 1) {
 <div class="job-detail-container">
     <h2>Apply for: <?= htmlspecialchars($job['job_title']) ?></h2>
     
-    <form method="post" action="submit_application.php" enctype="multipart/form-data">
+    <form method="post" action="submit_application.php" enctype="multipart/form-data" autocomplete="off">
         <input type="hidden" name="job_id" value="<?= $job['id'] ?>">
 
         <label>Your Full Name</label>

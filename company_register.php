@@ -62,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <div class="register-container">
   <h2>Company Registration</h2>
-  <form action="company_register.php" method="POST" enctype="multipart/form-data">
+  <form action="company_register.php" method="POST" enctype="multipart/form-data" autocomplete="off">
     <label for="company_name">Company Name</label>
     <input type="text" id="company_name" name="company_name" required>
 

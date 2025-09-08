@@ -20,35 +20,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $loginType = $_POST['login'];
 
     if ($loginType == "Job Seekers") {
-       
         $sql = "SELECT * FROM job_seekers WHERE email='$email'";
-        $result = mysqli_query($conn, $sql);
-        $row = mysqli_fetch_assoc($result);
-        if ($row) {
-            if ($row['status'] == 'blocked') {
-                echo "<script>alert('❌ Your account has been blocked. Please contact admin.'); window.location.href='login.php';</script>";
-                exit();
-            }    
-    }
-
     } elseif ($loginType == "Company") {
-         $sql = "SELECT * FROM companies WHERE email='$email'";
-        $result = mysqli_query($conn, $sql);
-        $row = mysqli_fetch_assoc($result);
-        if ($row) {
-            if ($row['status'] == 'blocked') {
-                echo "<script>alert('❌ Your company account has been blocked. Please contact admin.'); window.location.href='login.php';</script>";
-                exit();
-            }    
-        }
+        $sql = "SELECT * FROM companies WHERE email='$email'";
     } elseif ($loginType == "Admin") {
         $sql = "SELECT * FROM admins WHERE email='$email'";
     }
 
-    $result = $conn->query($sql);
+    $result = mysqli_query($conn, $sql);
 
-    if ($result && $result->num_rows === 1) {
-        $row = $result->fetch_assoc();
+    if ($result && mysqli_num_rows($result) === 1) {
+        $row = mysqli_fetch_assoc($result);
+
+        if ($loginType != "Admin" && isset($row['status']) && $row['status'] == 'blocked') {
+            echo "<script>alert('❌ Your account has been blocked. Please contact admin.'); window.location.href='login.php';</script>";
+            exit();
+        }
+
         $validLogin = false;
 
         if ($loginType == "Admin") {

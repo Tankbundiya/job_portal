@@ -26,7 +26,7 @@ $result = mysqli_query($conn, $sql);
 <link rel="stylesheet" href="../css/sidebar.css">
 
 <div class="dashboard-container">
-     <?php include 'sidebar.php' ?> 
+    <?php include 'sidebar.php' ?>
     <div class="container">
         <h2>My Job Applications</h2>
         <table class="application-table">
@@ -38,30 +38,30 @@ $result = mysqli_query($conn, $sql);
                 <th>Action</th>
             </tr>
             <?php
-                if (mysqli_num_rows($result) > 0) {
-                    while ($row = mysqli_fetch_assoc($result)) {
-                        ?>
-                        <tr>
-                            <td><?php echo $row['job_title']; ?></td>
-                            <td><?php echo $row['company_name']; ?></td>
-                            <td><?php echo $row['location']; ?></td>
-                            <td><?php echo $row['applied_at']; ?></td>
-                            <td>
-                                <?php 
-                                if ($row['status'] == 'approved') {
-                                    echo "<span class='btn edit'>Approved</span>";
-                                } else {
-                                    echo "<span class='btn pending'>Pending</span>";
-                                }
-                                ?>
-                            </td>
-                        </tr>
-                        <?php
-                    }
-                } else {
-                    echo "<tr><td colspan='5'>No applications found</td></tr>";
+            if (mysqli_num_rows($result) > 0) {
+                while ($row = mysqli_fetch_assoc($result)) {
+                    ?>
+                    <tr>
+                        <td><?php echo $row['job_title']; ?></td>
+                        <td><?php echo $row['company_name']; ?></td>
+                        <td><?php echo $row['location']; ?></td>
+                        <td><?php echo $row['applied_at']; ?></td>
+                        <td>
+                                                    <?php
+                            if ($row['status'] == 'approved') {
+                                echo "<span class='status approved'>Approved</span>";
+                            } else {
+                                echo "<span class='status pending'>Pending</span>";
+                            }
+                            ?>
+                        </td>
+                    </tr>
+                    <?php
                 }
-                ?>
+            } else {
+                echo "<tr><td colspan='5'>No applications found</td></tr>";
+            }
+            ?>
         </table>
     </div>
 </div>

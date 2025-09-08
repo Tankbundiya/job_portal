@@ -54,10 +54,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <div class="register-container">
   <h2>Job Seekers Registration</h2>
-  <form action="jobseeker_register.php" method="post" enctype="multipart/form-data">
+  <form action="jobseeker_register.php" method="post" enctype="multipart/form-data" autocomplete="off">
 
     <label for="full_name">Full Name</label>
-    <input type="text" id="full_name" name="full_name" required>
+    <input type="text" id="full_name" name="full_name" required >
 
     <label for="email">Email</label>
     <input type="email" id="email" name="email" required>

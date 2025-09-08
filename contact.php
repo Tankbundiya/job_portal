@@ -14,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <div class="form-container">
   <h2>Contact Us</h2>
-  <form action="contact.php" method="post">
+  <form action="contact.php" method="post" autocomplete="off">
     <label for="name">Name</label>
     <input type="text" id="name" name="name" required>
 

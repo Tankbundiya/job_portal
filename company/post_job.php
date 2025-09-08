@@ -18,7 +18,7 @@ include '../header.php';
 
     <div class="post-job-form">
         <h2>Post a Job</h2>
-        <form action="post_job_submit.php" method="POST">
+        <form action="post_job_submit.php" method="POST" autocomplete="off">
             <label>Job Title</label>
             <input type="text" name="job_title" required>
 
