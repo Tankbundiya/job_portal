@@ -18,29 +18,43 @@ $isLoggedIn = isset($_SESSION['jobseeker_id']) || isset($_SESSION['company_id'])
 </head>
 
 <body>
-
-  <header>
+  <header class="site-header">
     <div class="logo">
       <img src="/job_portal/image/logo2.png" alt="Online Job Portal Logo" />
       <span>Welcome to Job Portal</span>
     </div>
 
+    <nav>
+      <a href="/job_portal/index.php">Home</a>
+      <a href="index.php#about">About Us</a>
+      <a href="/job_portal/contact.php">Contact</a>
+      <?php if (isset($_SESSION['jobseeker_id'])): ?>
+        <a href="/job_portal/jobseeker/profile.php">Profile</a>
+
+      <?php elseif (isset($_SESSION['company_id'])): ?>
+        <a href="/job_portal/company/profile.php">Profile</a>
+
+      <?php elseif (isset($_SESSION['admin_id'])): ?>
+        <a href="/job_portal/admin/dashboard.php">Profile</a>
+
+      <?php else: ?>
+        <a href="/job_portal/login.php">Login</a>
+      <?php endif; ?>
+    </nav>
   </header>
 
-  <nav>
-    <a href="/job_portal/index.php">Home</a>
-    <a href="index.php#about">About Us</a>
-    <a href="/job_portal/contact.php">Contact</a>
-    <?php if (isset($_SESSION['jobseeker_id'])): ?>
-      <a href="/job_portal/jobseeker/profile.php">Profile</a>
+  <script>
+    let lastScrollTop = 0;
+    let header = document.querySelector("header");
 
-    <?php elseif (isset($_SESSION['company_id'])): ?>
-      <a href="/job_portal/company/profile.php">Profile</a>
+    window.addEventListener("scroll", function () {
+      let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
-    <?php elseif (isset($_SESSION['admin_id'])): ?>
-      <a href="/job_portal/admin/dashboard.php">Profile</a>
-
-    <?php else: ?>
-      <a href="/job_portal/login.php">Login</a>
-    <?php endif; ?>
-  </nav>
+      if (scrollTop > lastScrollTop) {
+        header.style.top = "-100px"; // header height jitlu set karo
+      } else {
+        header.style.top = "0";
+      }
+      lastScrollTop = scrollTop;
+    });
+  </script>

@@ -1,4 +1,5 @@
 <?php
+session_start();
 include '../session_check.php';
 include '../db.php';
 
@@ -9,6 +10,7 @@ if (!isset($_SESSION['jobseeker_id'])) {
 
 $jobseeker_id = $_SESSION['jobseeker_id'];
 
+// ================= UPDATE & UPLOAD =================
 if (isset($_POST['update']) || isset($_POST['upload'])) {
 
     $name = mysqli_real_escape_string($conn, $_POST['name']);
@@ -46,15 +48,30 @@ if (isset($_POST['update']) || isset($_POST['upload'])) {
             ($file_uploaded ? "resume_file='$resume_file'," : "") . "
             updated_at=NOW()";
 
-            
     if (mysqli_query($conn, $sql)) {
         if (isset($_POST['update'])) {
-            echo "<script>alert('Resume updated successfully!'); window.location.href='resume.php';</script>";
+            // ✅ Update mate session message
+            $_SESSION['success'] = "✅ Resume updated successfully!";
+            header("Location: resume.php");
+            exit();
         } elseif (isset($_POST['upload'])) {
+            // ✅ Upload mate confirm box (OK/Cancel)
             if ($file_uploaded) {
-                echo "<script>alert('Resume file uploaded successfully!'); window.location.href='resume.php';</script>";
+                echo "<script>
+                        if(confirm('📂 Resume file uploaded successfully! Do you want to continue?')){
+                            window.location.href='resume.php';
+                        } else {
+                            window.location.href='../dashboard.php';
+                        }
+                      </script>";
             } else {
-                echo "<script>alert('Details updated successfully! (No new file uploaded)'); window.location.href='resume.php';</script>";
+                echo "<script>
+                        if(confirm('ℹ️ Details updated successfully! (No new file uploaded). Continue?')){
+                            window.location.href='resume.php';
+                        } else {
+                            window.location.href='../dashboard.php';
+                        }
+                      </script>";
             }
         }
     } else {
@@ -62,6 +79,7 @@ if (isset($_POST['update']) || isset($_POST['upload'])) {
     }
 }
 
+// ================= DELETE =================
 if (isset($_POST['delete'])) {
     $result = mysqli_query($conn, "SELECT resume_file FROM resumes WHERE jobseeker_id='$jobseeker_id'");
     $row = mysqli_fetch_assoc($result);
@@ -75,8 +93,14 @@ if (isset($_POST['delete'])) {
 
     mysqli_query($conn, "DELETE FROM resumes WHERE jobseeker_id='$jobseeker_id'");
 
-    echo "<script>alert('Resume deleted successfully!'); window.location.href='resume.php';</script>";
+    // ✅ Delete mate confirm popup
+    echo "<script>
+            if(confirm('🗑️ Resume deleted successfully! Do you want to go back to Resume page?')){
+                window.location.href='resume.php';
+            } else {
+                window.location.href='../dashboard.php';
+            }
+          </script>";
     exit();
 }
-
 ?>
