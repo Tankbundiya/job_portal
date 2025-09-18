@@ -8,7 +8,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $message = mysqli_real_escape_string($conn, $_POST["message"]);
 
     $sql = "INSERT INTO contact_messages (name, email, message) VALUES ('$name', '$email', '$message')";
-    mysqli_query($conn, $sql);
+    if (mysqli_query($conn, $sql)) {
+        echo "<script>alert('✅ submit Successful!'); window.location.href = 'contact.php';</script>";
+        exit();
+    } else {
+        echo "Error: " . mysqli_error($conn);
+    }
 }
 ?>
 

@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="../css/sidebar.css">
 <?php
 include '../db.php';
 $company_id = $_SESSION['company_id'];

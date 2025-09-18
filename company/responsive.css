@@ -55,9 +55,11 @@
     }
 
     .post-job-form {
-        padding: 20px;
+        width: 90%;         
+        padding: 15px 20px; 
     }
 }
+
 /* notification */
 @media (max-width: 768px) {
   .notification-card p {
@@ -115,4 +117,24 @@
     color: #333;
   }
 }
+/* uploaded resume */
+@media (max-width: 1024px) {
+    .main-container {
+        flex-direction: column;
+    }
 
+    .content {
+        width: 100%;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .resume-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-card {
+        padding: 15px;
+    }
+}

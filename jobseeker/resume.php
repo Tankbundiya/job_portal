@@ -62,13 +62,13 @@ if (mysqli_num_rows($result) > 0) {
 
             <div class="form-group">
                 <label>Project Details</label>
-                <textarea name="projects"
-                    required><?php echo $resumeData ? htmlspecialchars($resumeData['projects']) : ''; ?></textarea>
+                <textarea name="projects">
+                    <?php echo $resumeData ? htmlspecialchars($resumeData['projects']) : ''; ?></textarea>
             </div>
 
             <div class="form-group">
                 <label>Upload Document</label>
-                <input type="file" name="resume_file" accept="application/pdf">
+                <input type="file" name="resume_file" accept="application/pdf" required>
                 <?php if ($resumeData && $resumeData['resume_file']) { ?>
                     <p>📂 Current File:
                         <a href="../uploads/resumes/<?php echo $resumeData['resume_file']; ?>" target="_blank">

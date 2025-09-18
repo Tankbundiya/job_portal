@@ -270,20 +270,21 @@ select {
 
 /* About Us */
 .about-container {
-  max-width: 900px;
-  margin: 30px auto;
+  width: 100%;        
+  max-width: 90%;
+  margin: 90px auto;
   padding: 20px;
   background: #fff;
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.6);
   line-height: 1.7;
 }
 
 .about-container h2 {
   text-align: center;
-  color: #2c3e50;
+  color: #2276c9;
   margin-bottom: 20px;
-  font-size: 28px;
+  font-size: 37px;
 }
 
 .about-section {
@@ -328,6 +329,7 @@ select {
   text-decoration: underline;
 }
 
+
 /* Footer */
 footer {
   background-color: #0077cc;
@@ -335,63 +337,56 @@ footer {
   text-align: center;
   padding: 15px;
 }
-/* Resume Cards */
-.content h2{
+/*career tips*/
+.features {
+  padding: 50px 100px;
   text-align: center;
-  margin: 20px;
-}
-.resume-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-    margin-top: 20px;
-    margin-bottom: 100px;
 }
 
-.resume-card {
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    padding: 20px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+.features h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #333;
 }
 
-.resume-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+.features .intro {
+  margin-bottom: 30px;
+  font-size: 1rem;
+  color: #555;
 }
 
-.resume-card h3 {
-    margin: 0 0 10px;
-    font-size: 18px;
-    color: #0073e6;
-    word-wrap: break-word;
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
 }
 
-.resume-card p {
-    margin: 6px 0;
-    font-size: 14px;
-    line-height: 1.5;
-    word-wrap: break-word;
+.feature-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.resume-card strong {
-    color: #333;
+.feature-card i {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: #007bff;
 }
 
-.resume-card a {
-    display: inline-block;
-    margin-top: 10px;
-    color: #0073e6;
-    text-decoration: none;
-    font-weight: 500;
-    word-break: break-word;
+.feature-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+  color: #222;
 }
 
-.resume-card a:hover {
-    text-decoration: underline;
+.feature-card p {
+  font-size: 0.95rem;
+  color: #666;
 }
 
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}

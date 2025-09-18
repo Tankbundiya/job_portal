@@ -7,10 +7,10 @@
 <div class="homepage-boxes">
 
   <div class="box">
-    <i class="fas fa-user-graduate" style="font-size:40px; color:#0073e6; margin-bottom:10px;"></i>
-    <h2> Browse Resumes</h2>
-    <p>Search resumes and connect with top job seekers.</p>
-    <a href="uploaded_resume.php" class="btn">Resumes</a>
+    <i class="fas fa-star" style="font-size:40px; color:#0073e6; margin-bottom:10px;"></i>
+    <h2>Our Features</h2>
+  <p>Explore all the tools of our Job Portal including job search, company profiles, resume uploads and more.</p>
+    <a href="featurs.php" class="btn">view Featurs</a>
   </div>
 
   <div class="box">
@@ -26,7 +26,7 @@
     <p>Search and browse jobs by category or location.</p>
     <a href="job/view_job.php" class="btn">View Jobs</a>
   </div>
-
+  <?php include 'about.php'; ?>
 </div>
 
 <?php include 'footer.php'; ?>

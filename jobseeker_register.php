@@ -73,14 +73,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <option value="female">Female</option>
     </select>
 
-    <form>
       <label for="dob">Birth Date:</label>
-      <input type="date" id="dob" name="dob">
+      <input type="date" id="dob" name="dob" required>
 
       <br><br>
       <label for="age">Age:</label>
       <input type="text" id="age" name="age" readonly>
-    </form>
 
     <script>
       document.getElementById("dob").addEventListener("change", function () {

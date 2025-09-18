@@ -35,7 +35,6 @@ if (isset($_POST['update']) || isset($_POST['upload'])) {
         }
     }
 
-    // ✅ Use INSERT ... ON DUPLICATE KEY UPDATE
     $sql = "INSERT INTO resumes (jobseeker_id, name, email, education, experience, skills, projects, resume_file, created_at, updated_at)
         VALUES ('$jobseeker_id', '$name', '$email', '$education', '$experience', '$skills', '$projects', " . 
         ($file_uploaded ? "'$resume_file'" : "resume_file") . ", NOW(), NOW())
@@ -63,9 +62,7 @@ if (isset($_POST['update']) || isset($_POST['upload'])) {
     }
 }
 
-# ----------------- DELETE LOGIC -----------------
 if (isset($_POST['delete'])) {
-    // fetch resume file
     $result = mysqli_query($conn, "SELECT resume_file FROM resumes WHERE jobseeker_id='$jobseeker_id'");
     $row = mysqli_fetch_assoc($result);
 
@@ -76,7 +73,6 @@ if (isset($_POST['delete'])) {
         }
     }
 
-    // delete record from DB
     mysqli_query($conn, "DELETE FROM resumes WHERE jobseeker_id='$jobseeker_id'");
 
     echo "<script>alert('Resume deleted successfully!'); window.location.href='resume.php';</script>";

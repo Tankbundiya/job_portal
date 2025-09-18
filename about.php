@@ -1,6 +1,5 @@
-<?php include 'header.php'; ?>
 
-<div class="about-container">
+<div class="about-container" id="about">
   <h2>About Us</h2>
   <p>
     Welcome to <strong>JobConnect</strong>, your trusted job portal. We connect talented job seekers with top companies across various industries.
@@ -45,4 +44,3 @@
   </div>
 </div>
 
-<?php include 'footer.php'; ?>
