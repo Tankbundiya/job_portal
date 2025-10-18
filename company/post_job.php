@@ -6,7 +6,7 @@ if (!isset($_SESSION['company_id'])) {
 }
 
 include 'verify.php';
-include '../header.php'; 
+include '../header.php';
 ?>
 
 <link rel="stylesheet" href="company.css">
@@ -26,7 +26,18 @@ include '../header.php';
             <input type="text" name="location" required>
 
             <label>Job Type</label>
-            <input type="text" name="job_type" required>
+            <select name="job_type" id="job_type" required>
+                <option value="">-- Select Job Type --</option>
+                <option value="Full-Time">Full-Time</option>
+                <option value="Part-Time">Part-Time</option>
+                <option value="Internship">Internship</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Contract">Contract</option>
+                <option value="Temporary">Temporary</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+            </select>
+
 
             <label>Qualification</label>
             <input type="text" name="qualification" required>

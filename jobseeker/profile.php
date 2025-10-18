@@ -41,22 +41,23 @@ if ($result->num_rows == 1) {
 }
 ?>
 
-<link rel="stylesheet" href="jobseeker.css">
-<link rel="stylesheet" href="responsive.css">
 <link rel="stylesheet" href="../css/sidebar.css">
+<link rel="stylesheet" href="../css/comman.css">
 
 <div class="dashboard-container">
   <?php include 'sidebar.php' ?>
   <main class="profile-content">
     <div class="profile-box">
-      <h3>My Profile</h3>
+      <h3>Profile</h3>
       <img src="../uploads/profile_pic/<?php echo $profile_photo; ?>" alt="Profile" class="profile-pic">
+
       <p><strong>Full Name:</strong> <?php echo $full_name; ?></p>
       <p><strong>Email:</strong> <?php echo $email; ?></p>
-      <p><strong>mobile_no:</strong> <?php echo $mobile; ?></p>
+      <p><strong>Mobile No:</strong> <?php echo $mobile; ?></p>
       <p><strong>Gender:</strong> <?php echo $gender; ?></p>
       <p><strong>Birth Date:</strong> <?php echo $birthdate; ?></p>
       <p><strong>Age:</strong> <?php echo $age; ?></p>
+
       <div class="profile-actions">
         <a href="edit_jobseeker_pro.php" class="btn edit-btn">Edit Profile</a>
         <form method="POST" style="display:inline;"
@@ -64,7 +65,6 @@ if ($result->num_rows == 1) {
           <button type="submit" name="delete" class="btn delete-btn">Delete Profile</button>
         </form>
       </div>
-
     </div>
   </main>
 </div>

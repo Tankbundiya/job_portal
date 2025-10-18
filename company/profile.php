@@ -38,22 +38,20 @@ if ($result->num_rows == 1) {
 }
 ?>
 
-<link rel="stylesheet" href="company.css">
-<link rel="stylesheet" href="responsive.css">
 <link rel="stylesheet" href="../css/sidebar.css">
-<link rel="stylesheet" href="../css/sidebar.css">
+<link rel="stylesheet" href="../css/comman.css">
 
 <div class="dashboard-container">
   <?php include 'sidebar.php' ?>
-  <main class="main-content">
-    <div class="profile-section">
-      <h3>Company Profile</h3>
-      <img src="../uploads/logo/<?php echo $logo; ?>" alt="Company Logo" class="company-logo">
+  <main class="profile-content">
+    <div class="profile-box">
+      <h3>Profile</h3>
+      <img src="../uploads/logo/<?php echo $logo; ?>" alt="Logo" class="profile-pic">
 
       <p><strong>Company Name:</strong> <?php echo $company_name; ?></p>
       <p><strong>Recruiter Name:</strong> <?php echo $recruiter_name; ?></p>
       <p><strong>Email:</strong> <?php echo $email; ?></p>
-      <p><strong>Company Address:</strong> <?php echo $address; ?></p>
+      <p><strong>Address:</strong> <?php echo $address; ?></p>
 
       <div class="profile-actions">
         <a href="edit_company_pro.php" class="btn edit-btn">Edit Profile</a>
