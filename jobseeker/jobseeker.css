@@ -11,13 +11,6 @@
   background: #f9f9f9;
   box-sizing: border-box;
 }
-
-.notification-content {
-  flex-grow: 1;
-  padding: 30px;
-  background: #f9f9f9;
-  box-sizing: border-box;
-}
 .notification-content h2 {
   font-size: 24px;
   margin-bottom: 15px;

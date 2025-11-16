@@ -37,7 +37,7 @@ if (!$result) {
                         <p><strong>Projects:</strong><br><?php echo nl2br(htmlspecialchars($row['projects'])); ?></p>
 
                         <?php if (!empty($row['resume_file'])): ?>
-                            <a href="uploads/resumes/<?php echo htmlspecialchars($row['resume_file']); ?>" target="_blank">📄 View
+                            <a href="../uploads/resumes/<?php echo htmlspecialchars($row['resume_file']); ?>" target="_blank">📄 View
                                 Resume</a>
                         <?php else: ?>
                             <p><em>No file uploaded</em></p>

@@ -56,24 +56,35 @@
 }
 
 /*notification*/
+.dashboard-container {
+  display: flex;
+  background: #f4f8ff;
+  min-height: 85vh;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 30px;
+  background: #f9f9f9;
+}
+
 .notification-section {
-  margin-bottom: 30px;
-  padding: 10px;
+  max-width: auto;
 }
 
 .notification-section h2 {
-  font-size: 24px;
-  margin-bottom: 15px;
-  border-bottom: 2px solid #0077cc;
-  padding-bottom: 8px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
 }
 
 .notification-card {
-  background-color: #fff;
+  background: #fff;
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-  padding: 20px;
-  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 18px 20px;
+  margin-bottom: 18px;
   transition: transform 0.3s ease;
 }
 
@@ -82,35 +93,36 @@
 }
 
 .success-card {
-  border-left: 6px solid #28a745;
+  border-left: 5px solid #28a745;
 }
 
 .warning-card {
-  border-left: 6px solid #ffc107;
+  border-left: 5px solid #ffc107;
 }
+
 .info-card {
-    border-left: 6px solid #4a60b3;
+  border-left: 5px solid #0077cc;
 }
 
 .notification-card p {
-  margin: 5px 0;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 15px;
+  margin: 4px 0;
+  line-height: 1.6;
 }
+
 
 /*view applicatin page*/
 .main-container {
     display: flex;
-    flex-wrap: wrap;
+    min-height: 100vh;
 }
-
 .content {
-  flex: 1;
-  padding: 20px;
-  background: #f9fafb;
-  min-height: 100vh;
+    flex: 1;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
-
 .content h2 {
   font-size: 28px;
   margin-bottom: 20px;
@@ -154,19 +166,6 @@
 }
 
 /*uploaded resume page*/
-.main-container {
-    display: flex;
-    min-height: 100vh;
-}
-
-.content {
-    flex: 1;
-    background: #fff;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-
 h2 {
     text-align: center;
     margin-bottom: 30px;
