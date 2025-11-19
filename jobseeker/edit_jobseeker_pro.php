@@ -28,8 +28,17 @@ if (isset($_POST['update_profile'])) {
         $photo_name = $row['profile_photo'];
     }
 
-    $update_sql = "UPDATE job_seekers SET full_name='$full_name', email='$email', mobile='$mobile', gender='$gender', birthdate='$birthdate', profile_photo='$photo_name' WHERE id=$jobseeker_id";
+    $update_sql = "UPDATE job_seekers SET 
+        full_name='$full_name', 
+        email='$email', 
+        mobile='$mobile', 
+        gender='$gender', 
+        birthdate='$birthdate',
+        profile_photo='$photo_name' 
+        WHERE id=$jobseeker_id";
+
     mysqli_query($conn, $update_sql);
+
     echo "<script>alert('Profile updated successfully'); window.location.href='profile.php';</script>";
 }
 ?>
@@ -44,6 +53,7 @@ if (isset($_POST['update_profile'])) {
   <main class="profile-content">
     <h3>Edit Profile</h3>
     <form method="POST" enctype="multipart/form-data" class="edit-form">
+        
         <label>Full Name</label>
         <input type="text" name="full_name" value="<?php echo $row['full_name']; ?>" required>
 
@@ -67,7 +77,14 @@ if (isset($_POST['update_profile'])) {
         <input type="file" name="profile_photo">
         <img src="../uploads/profile_pic/<?php echo $row['profile_photo']; ?>" alt="Profile" class="profile-pic-small">
 
-        <button type="submit" name="update_profile" class="edit-button">Update Profile</button>
+        <!-- DIRECT CONFIRMATION – NO FUNCTION -->
+        <button type="submit" 
+                name="update_profile" 
+                class="edit-button" 
+                onclick="return confirm('Are you sure you want to update your profile?')">
+            Update Profile
+        </button>
+
     </form>
   </main>
 </div>

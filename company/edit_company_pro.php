@@ -59,7 +59,12 @@ if (isset($_POST['update_profile'])) {
         <input type="file" name="logo">
         <img src="../uploads/logo/<?php echo $row['logo']; ?>" alt="Logo" class="profile-pic-small">
 
-        <button type="submit" name="update_profile" class="edit-button">Update Profile</button>
+ <button type="submit" 
+                name="update_profile" 
+                class="edit-button" 
+                onclick="return confirm('Are you sure you want to update your profile?')">
+            Update Profile
+        </button>
     </form>
   </main>
 </div>
